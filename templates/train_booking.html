@@ -1,0 +1,978 @@
+{% extends "base.html" %}
+{% block title %}Train Booking - e-Sevai{% endblock %}
+{% block content %}
+<div class="train-booking-page train-track-bg">
+  <div class="booking-hero">
+    <div class="train-icon-pattern" style="position: absolute; top: 20px; left: 30px; z-index: 1;"></div>
+    <h1>Train Booking / ரயில் பதிவு</h1>
+    <p class="booking-subtitle">Book your train tickets online. View available trains and select your preferred seats.</p>
+  </div>
+
+  <!-- Train Mind Map Visualization Section -->
+  <div class="train-mindmap-section">
+    <h2 class="section-title">Available Trains / கிடைக்கும் ரயில்கள்</h2>
+    <p class="section-description">Click on any train to view details and book tickets</p>
+    
+    <div id="train-mindmap-container" class="train-mindmap-container">
+      <div class="loading-state" id="train-loading">
+        <div class="loader-spinner"></div>
+        <p>Loading train schedules...</p>
+      </div>
+      <div class="train-mindmap-grid" id="train-mindmap-grid" style="display: none;">
+        <!-- Train cards will be dynamically generated here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Form Section (Initially Hidden) -->
+  <div class="booking-form-section" id="booking-form-section" style="display: none;">
+    <h2 class="section-title">Book Your Tickets / உங்கள் டிக்கெட்டுகளை பதிவு செய்யுங்கள்</h2>
+    
+    <div class="selected-train-info" id="selected-train-info">
+      <!-- Selected train details will be shown here -->
+    </div>
+
+    <form class="train-booking-form" id="train-booking-form" enctype="multipart/form-data">
+      <input type="hidden" name="login_id" id="login-id-input" />
+      <input type="hidden" name="train_id" id="train-id-input" />
+      <input type="hidden" name="train_name" id="train-name-input" />
+      <input type="hidden" name="move_time" id="move-time-input" />
+      <input type="hidden" name="reach_time" id="reach-time-input" />
+      <input type="hidden" name="place" id="place-input" />
+      <input type="hidden" name="reach_name" id="reach-name-input" />
+
+      <!-- Email Verification Section -->
+      <div class="form-section">
+        <h3 class="section-title">Email Verification / மின்னஞ்சல் சரிபார்ப்பு</h3>
+        
+        <div class="form-group">
+          <label for="booking_email">Email ID / மின்னஞ்சல் ஐடி <span class="required">*</span></label>
+          <div style="display: flex; gap: 10px; align-items: flex-end;">
+            <input type="email" id="booking_email" name="booking_email" required placeholder="Enter your email address" style="flex: 1;" />
+            <button type="button" id="send-booking-otp-btn" class="btn-secondary" style="white-space: nowrap;">Send OTP / OTP அனுப்ப</button>
+          </div>
+          <p class="file-hint" id="booking-otp-status" style="margin-top: 5px; color: #666;"></p>
+        </div>
+
+        <div class="form-group" id="booking-otp-verification-group" style="display: none;">
+          <label for="booking_otp">Enter OTP / OTP உள்ளிடவும் <span class="required">*</span></label>
+          <div style="display: flex; gap: 10px; align-items: flex-end;">
+            <input type="text" id="booking_otp" name="booking_otp" placeholder="Enter 6-digit OTP" pattern="[0-9]{6}" maxlength="6" style="flex: 1;" />
+            <button type="button" id="verify-booking-otp-btn" class="btn-secondary" style="white-space: nowrap;">Verify OTP / OTP சரிபார்</button>
+          </div>
+          <p class="file-hint" id="booking-otp-verify-status" style="margin-top: 5px; color: #666;"></p>
+        </div>
+      </div>
+
+      <!-- Booking Details Section -->
+      <div class="form-section">
+        <h3 class="section-title">Booking Details / பதிவு விவரங்கள்</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="booking_date">Travel Date / பயண தேதி <span class="required">*</span></label>
+            <input type="date" id="booking_date" name="booking_date" required min="" />
+          </div>
+          <div class="form-group">
+            <label for="packages">Number of Tickets / டிக்கெட்டுகளின் எண்ணிக்கை <span class="required">*</span></label>
+            <input type="number" id="packages" name="packages" required min="1" max="10" placeholder="Enter number of tickets" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="seat_class">Seat Class Preference / இருக்கை வகுப்பு விருப்பம் <span class="required">*</span></label>
+          <select id="seat_class" name="seat_class" required>
+            <option value="">Select Seat Class</option>
+            <option value="LB">Lower Berth (LB) - ₹400</option>
+            <option value="MB">Middle Berth (MB) - ₹550</option>
+            <option value="UB">Upper Berth (UB) - ₹500</option>
+            <option value="ANY">Any Available</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Passenger Details Section -->
+      <div class="form-section">
+        <h3 class="section-title">Passenger Details / பயணி விவரங்கள்</h3>
+        <p class="section-description">Add details for each passenger. Click "Add Passenger" to add more.</p>
+        
+        <div id="passengers-container">
+          <!-- Passenger rows will be added here dynamically -->
+        </div>
+        
+        <button type="button" class="btn-secondary" id="add-passenger-btn" style="margin-top: 15px;">
+          + Add Passenger / பயணியைச் சேர்
+        </button>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="submit-booking-btn" disabled>Confirm Booking / பதிவை உறுதிப்படுத்து</button>
+        <button type="button" class="btn-secondary" id="cancel-booking-btn">Cancel / ரத்துசெய்</button>
+      </div>
+
+      <div class="submit-status hidden" id="booking-submit-status"></div>
+    </form>
+  </div>
+</div>
+
+<style>
+.train-booking-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.booking-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.booking-hero h1 {
+  font-size: 2.5rem;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.booking-subtitle {
+  font-size: 1.1rem;
+  color: #6b7280;
+}
+
+.train-mindmap-section {
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.section-description {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.train-mindmap-container {
+  min-height: 400px;
+}
+
+.train-mindmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.train-card {
+  background: #fff;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.train-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  transform: translateY(-2px);
+}
+
+.train-card.selected {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.train-id {
+  display: inline-block;
+  background: #3b82f6;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.train-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.75rem;
+}
+
+.train-route {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: #4b5563;
+}
+
+.train-time {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.time-item {
+  text-align: center;
+}
+
+.time-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+.time-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.seat-availability {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.seat-type {
+  flex: 1;
+  text-align: center;
+}
+
+.seat-type-label {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.seat-type-count {
+  font-weight: 600;
+  color: #10b981;
+}
+
+.selected-train-info {
+  background: #eff6ff;
+  border: 2px solid #3b82f6;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.selected-train-info h3 {
+  margin: 0 0 1rem 0;
+  color: #1e40af;
+}
+
+.train-booking-form {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.passenger-row {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  background: #f9fafb;
+}
+
+.passenger-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.passenger-row-title {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.btn-remove-passenger {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.required {
+  color: #dc3545;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.btn-primary:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #6b7280;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #4b5563;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 3rem;
+}
+
+.loader-spinner {
+  border: 4px solid #f3f4f6;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.hidden {
+  display: none;
+}
+</style>
+
+<script>
+const getStoredLoginId = () => {
+  try {
+    return sessionStorage.getItem('loginId') ||
+           localStorage.getItem('loginId') ||
+           sessionStorage.getItem('login_id') ||
+           localStorage.getItem('login_id');
+  } catch {
+    return null;
+  }
+};
+
+let emailVerified = false;
+let selectedTrain = null;
+let trainsData = [];
+let seatCosts = {};
+let passengerCount = 0;
+
+// Load trains data on page load
+document.addEventListener('DOMContentLoaded', async () => {
+  const loginId = getStoredLoginId();
+  const loginIdInput = document.getElementById('login-id-input');
+  if (loginId && loginIdInput) {
+    loginIdInput.value = loginId.trim();
+  }
+
+  await loadTrainsData();
+  await loadSeatCosts();
+});
+
+async function loadTrainsData() {
+  const loadingEl = document.getElementById('train-loading');
+  const gridEl = document.getElementById('train-mindmap-grid');
+  
+  try {
+    const response = await fetch('/api/trains/list');
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || 'Failed to load trains');
+    }
+    
+    trainsData = data.trains || [];
+    seatCosts = data.seat_costs || {};
+    
+    loadingEl.style.display = 'none';
+    gridEl.style.display = 'grid';
+    
+    renderTrainCards(trainsData);
+  } catch (error) {
+    loadingEl.innerHTML = `<p style="color: #dc3545;">Error loading trains: ${error.message}</p>`;
+  }
+}
+
+async function loadSeatCosts() {
+  try {
+    const response = await fetch('/api/trains/seat-costs');
+    const data = await response.json();
+    if (response.ok && data.seat_costs) {
+      seatCosts = data.seat_costs;
+    }
+  } catch (error) {
+    console.error('Error loading seat costs:', error);
+  }
+}
+
+function renderTrainCards(trains) {
+  const grid = document.getElementById('train-mindmap-grid');
+  grid.innerHTML = '';
+  
+  trains.forEach(train => {
+    const card = document.createElement('div');
+    card.className = 'train-card';
+    card.dataset.trainId = train.train_id;
+    
+    // Get seat availability
+    const availableSeats = train.available_seats || {};
+    const lbCount = Object.keys(availableSeats.LB || {}).length;
+    const mbCount = Object.keys(availableSeats.MB || {}).length;
+    const ubCount = Object.keys(availableSeats.UB || {}).length;
+    
+    card.innerHTML = `
+      <div class="train-id">${train.train_id}</div>
+      <div class="train-name">${train.train_name}</div>
+      <div class="train-route">
+        <span>📍 ${train.place}</span>
+        <span>→</span>
+        <span>📍 ${train.reach_name}</span>
+      </div>
+      <div class="train-time">
+        <div class="time-item">
+          <div class="time-label">Departure</div>
+          <div class="time-value">${train.move_time}</div>
+        </div>
+        <div class="time-item">
+          <div class="time-label">Arrival</div>
+          <div class="time-value">${train.reach_time}</div>
+        </div>
+      </div>
+      <div class="seat-availability">
+        <div class="seat-type">
+          <div class="seat-type-label">LB</div>
+          <div class="seat-type-count">${lbCount} available</div>
+        </div>
+        <div class="seat-type">
+          <div class="seat-type-label">MB</div>
+          <div class="seat-type-count">${mbCount} available</div>
+        </div>
+        <div class="seat-type">
+          <div class="seat-type-label">UB</div>
+          <div class="seat-type-count">${ubCount} available</div>
+        </div>
+      </div>
+    `;
+    
+    card.addEventListener('click', () => selectTrain(train));
+    grid.appendChild(card);
+  });
+}
+
+function selectTrain(train) {
+  selectedTrain = train;
+  
+  // Update UI
+  document.querySelectorAll('.train-card').forEach(card => {
+    card.classList.remove('selected');
+  });
+  document.querySelector(`[data-train-id="${train.train_id}"]`)?.classList.add('selected');
+  
+  // Show booking form
+  document.getElementById('booking-form-section').style.display = 'block';
+  document.getElementById('booking-form-section').scrollIntoView({ behavior: 'smooth' });
+  
+  // Populate hidden inputs
+  document.getElementById('train-id-input').value = train.train_id;
+  document.getElementById('train-name-input').value = train.train_name;
+  document.getElementById('move-time-input').value = train.move_time;
+  document.getElementById('reach-time-input').value = train.reach_time;
+  document.getElementById('place-input').value = train.place;
+  document.getElementById('reach-name-input').value = train.reach_name;
+  
+  // Show selected train info
+  const infoEl = document.getElementById('selected-train-info');
+  infoEl.innerHTML = `
+    <h3>Selected Train: ${train.train_name} (${train.train_id})</h3>
+    <p><strong>Route:</strong> ${train.place} → ${train.reach_name}</p>
+    <p><strong>Departure:</strong> ${train.move_time} | <strong>Arrival:</strong> ${train.reach_time}</p>
+  `;
+  
+  // Set minimum date to today
+  const dateInput = document.getElementById('booking_date');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+  
+  // Add first passenger row
+  if (document.querySelectorAll('.passenger-row').length === 0) {
+    addPassengerRow();
+  }
+}
+
+function createPassengerRow() {
+  passengerCount++;
+  const rowId = `passenger-${passengerCount}`;
+  
+  const row = document.createElement('div');
+  row.className = 'passenger-row';
+  row.id = rowId;
+  row.innerHTML = `
+    <div class="passenger-row-header">
+      <h4 class="passenger-row-title">Passenger ${passengerCount} / பயணி ${passengerCount}</h4>
+      <button type="button" class="btn-remove-passenger" onclick="removePassengerRow('${rowId}')">Remove / நீக்கு</button>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label>Passenger Name / பயணி பெயர் <span class="required">*</span></label>
+        <input type="text" class="passenger-name" required placeholder="Enter passenger name" />
+      </div>
+      <div class="form-group">
+        <label>Age / வயது <span class="required">*</span></label>
+        <input type="number" class="passenger-age" required min="1" max="120" placeholder="Enter age" />
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label>Seat Preference / இருக்கை விருப்பம் <span class="required">*</span></label>
+      <select class="passenger-seat-pref" required>
+        <option value="">Select Preference</option>
+        <option value="LB">Lower Berth (LB)</option>
+        <option value="MB">Middle Berth (MB)</option>
+        <option value="UB">Upper Berth (UB)</option>
+        <option value="ANY">Any Available</option>
+      </select>
+    </div>
+  `;
+  
+  return row;
+}
+
+function addPassengerRow() {
+  const container = document.getElementById('passengers-container');
+  const row = createPassengerRow();
+  container.appendChild(row);
+}
+
+function removePassengerRow(rowId) {
+  const row = document.getElementById(rowId);
+  if (row) {
+    row.remove();
+  }
+}
+
+// Make removePassengerRow available globally
+window.removePassengerRow = removePassengerRow;
+
+// Send OTP for booking
+document.getElementById('send-booking-otp-btn')?.addEventListener('click', async function() {
+  const emailInput = document.getElementById('booking_email');
+  const email = emailInput.value.trim();
+  const statusEl = document.getElementById('booking-otp-status');
+  const sendBtn = this;
+  
+  if (!email) {
+    statusEl.textContent = 'Please enter email address';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    statusEl.textContent = 'Please enter a valid email address';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending...';
+  statusEl.textContent = 'Sending OTP to your email...';
+  statusEl.style.color = '#666';
+  
+  try {
+    const response = await fetch('/api/train-booking/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || data.message || 'Failed to send OTP');
+    }
+    
+    statusEl.textContent = 'OTP sent successfully! Check your email.';
+    statusEl.style.color = '#28a745';
+    document.getElementById('booking-otp-verification-group').style.display = 'block';
+    document.getElementById('booking_otp').focus();
+  } catch (error) {
+    statusEl.textContent = error.message;
+    statusEl.style.color = '#dc3545';
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Send OTP / OTP அனுப்ப';
+  }
+});
+
+// Verify OTP for booking
+document.getElementById('verify-booking-otp-btn')?.addEventListener('click', async function() {
+  const emailInput = document.getElementById('booking_email');
+  const otpInput = document.getElementById('booking_otp');
+  const email = emailInput.value.trim();
+  const otp = otpInput.value.trim();
+  const statusEl = document.getElementById('booking-otp-verify-status');
+  const verifyBtn = this;
+  
+  if (!email || !otp) {
+    statusEl.textContent = 'Please enter email and OTP';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  if (otp.length !== 6 || !/^\d{6}$/.test(otp)) {
+    statusEl.textContent = 'Please enter a valid 6-digit OTP';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  verifyBtn.disabled = true;
+  verifyBtn.textContent = 'Verifying...';
+  statusEl.textContent = 'Verifying OTP...';
+  statusEl.style.color = '#666';
+  
+  try {
+    const response = await fetch('/api/train-booking/verify-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, otp: otp })
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || data.message || 'OTP verification failed');
+    }
+    
+    statusEl.textContent = '✓ Email verified successfully!';
+    statusEl.style.color = '#28a745';
+    emailVerified = true;
+    document.getElementById('submit-booking-btn').disabled = false;
+    verifyBtn.disabled = true;
+    otpInput.disabled = true;
+  } catch (error) {
+    statusEl.textContent = error.message;
+    statusEl.style.color = '#dc3545';
+    verifyBtn.disabled = false;
+  } finally {
+    verifyBtn.textContent = 'Verify OTP / OTP சரிபார்';
+  }
+});
+
+// Add passenger button
+document.getElementById('add-passenger-btn')?.addEventListener('click', addPassengerRow);
+
+// Cancel booking
+document.getElementById('cancel-booking-btn')?.addEventListener('click', () => {
+  document.getElementById('booking-form-section').style.display = 'none';
+  selectedTrain = null;
+  emailVerified = false;
+  document.querySelectorAll('.train-card').forEach(card => card.classList.remove('selected'));
+  document.getElementById('train-booking-form').reset();
+  document.getElementById('passengers-container').innerHTML = '';
+  passengerCount = 0;
+});
+
+// Form submission
+const bookingForm = document.getElementById('train-booking-form');
+if (bookingForm) {
+  bookingForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!emailVerified) {
+      alert('Please verify your email with OTP before submitting. / சமர்ப்பிக்க முன் OTP மூலம் உங்கள் மின்னஞ்சலை சரிபார்க்கவும்.');
+      return;
+    }
+
+    if (!selectedTrain) {
+      alert('Please select a train first. / முதலில் ஒரு ரயிலைத் தேர்ந்தெடுக்கவும்.');
+      return;
+    }
+
+    const loginId = (getStoredLoginId() || '').trim();
+    if (!loginId) {
+      alert('Please login first to book tickets. / டிக்கெட்டுகளை பதிவு செய்ய முதலில் உள்நுழையவும்.');
+      window.location.href = '/#login';
+      return;
+    }
+
+    const loginInput = document.getElementById('login-id-input');
+    if (loginInput) {
+      loginInput.value = loginId;
+    }
+
+    // Collect passenger data
+    const passengerRows = document.querySelectorAll('.passenger-row');
+    const passengers = [];
+    
+    passengerRows.forEach((row, index) => {
+      const name = row.querySelector('.passenger-name')?.value?.trim();
+      const age = row.querySelector('.passenger-age')?.value?.trim();
+      const seatPref = row.querySelector('.passenger-seat-pref')?.value?.trim();
+      
+      if (name && age && seatPref) {
+        passengers.push({
+          name: name,
+          age: age,
+          seat_preference: seatPref
+        });
+      }
+    });
+
+    if (passengers.length === 0) {
+      alert('Please add at least one passenger. / குறைந்தது ஒரு பயணியைச் சேர்க்கவும்.');
+      return;
+    }
+
+    const packages = parseInt(document.getElementById('packages').value) || passengers.length;
+    const seatClass = document.getElementById('seat_class').value;
+    const bookingDate = document.getElementById('booking_date').value;
+    const email = document.getElementById('booking_email').value.trim();
+
+    if (!bookingDate) {
+      alert('Please select travel date. / பயண தேதியைத் தேர்ந்தெடுக்கவும்.');
+      return;
+    }
+
+    const submitBtn = document.getElementById('submit-booking-btn');
+    const statusDiv = document.getElementById('booking-submit-status');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Processing... / செயலாக்குகிறது...';
+    statusDiv.classList.remove('hidden', 'success', 'error');
+    statusDiv.classList.add('info');
+    statusDiv.innerHTML = '<div class="loader-spinner" style="margin:0 auto 10px;"></div><p>Processing your booking...</p>';
+
+    const bookingData = {
+      login_id: loginId,
+      train_id: selectedTrain.train_id,
+      train_name: selectedTrain.train_name,
+      place: selectedTrain.place,
+      reach_name: selectedTrain.reach_name,
+      move_time: selectedTrain.move_time,
+      reach_time: selectedTrain.reach_time,
+      date: bookingDate,
+      packages: packages,
+      seat_class: seatClass,
+      email: email,
+      passengers: passengers
+    };
+
+    try {
+      const response = await fetch('/api/train-booking/book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bookingData)
+      });
+
+      let data;
+      try {
+        data = await response.json();
+      } catch (jsonError) {
+        // If response is not JSON, read as text
+        const textResponse = await response.text();
+        throw new Error(`Server error: ${textResponse || response.statusText}`);
+      }
+      
+      if (!response.ok) {
+        throw new Error(data.detail || data.message || `Booking failed (${response.status})`);
+      }
+
+      // Handle different booking statuses
+      if (data.status === 'waiting_confirmation_required') {
+        // Ask user to confirm waiting list
+        const confirmWait = confirm(
+          `${data.message}\n\n` +
+          `Do you want to be added to the waiting list?\n` +
+          `Your waiting number will be: ${data.waiting_number}\n\n` +
+          `Click OK to join waiting list, or Cancel to go back.`
+        );
+        
+        if (confirmWait) {
+          // User confirmed - add to waiting list
+          try {
+            const waitResponse = await fetch('/api/train-booking/confirm-waiting', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                login_id: loginId,
+                train_id: bookingData.train_id,
+                train_name: bookingData.train_name,
+                date: bookingData.date,
+                seat_class: bookingData.seat_class,
+                email: bookingData.email,
+                passengers: bookingData.passengers
+              })
+            });
+            
+            const waitData = await waitResponse.json();
+            if (!waitResponse.ok) {
+              throw new Error(waitData.detail || 'Failed to add to waiting list');
+            }
+            
+            statusDiv.classList.remove('info');
+            statusDiv.classList.add('success');
+            statusDiv.innerHTML = `
+              <div class="success-icon">✓</div>
+              <h3>Added to Waiting List! / காத்திருப்பு பட்டியலில் சேர்க்கப்பட்டது!</h3>
+              <p><strong>Waiting Number:</strong> ${waitData.waiting_number}</p>
+              <p>${waitData.message}</p>
+              <p class="redirect-note">Redirecting...</p>
+            `;
+            setTimeout(() => {
+              window.location.href = '/train-booking';
+            }, 3500);
+          } catch (error) {
+            statusDiv.classList.remove('info', 'success');
+            statusDiv.classList.add('error');
+            statusDiv.innerHTML = `
+              <div class="error-icon">✗</div>
+              <h3>Error</h3>
+              <p>${error.message}</p>
+            `;
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Confirm Booking / பதிவை உறுதிப்படுத்து';
+          }
+        } else {
+          // User cancelled - reset form
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirm Booking / பதிவை உறுதிப்படுத்து';
+          statusDiv.classList.add('hidden');
+        }
+      } else if (data.status === 'waiting') {
+        // Already added to waiting list (backward compatibility)
+        statusDiv.classList.remove('info');
+        statusDiv.classList.add('success');
+        statusDiv.innerHTML = `
+          <div class="success-icon">✓</div>
+          <h3>Added to Waiting List! / காத்திருப்பு பட்டியலில் சேர்க்கப்பட்டது!</h3>
+          <p><strong>Waiting Number:</strong> ${data.waiting_number}</p>
+          <p>${data.message}</p>
+          <p class="redirect-note">Redirecting...</p>
+        `;
+        setTimeout(() => {
+          window.location.href = '/train-booking';
+        }, 3500);
+      } else if (data.status === 'pending_payment') {
+        // Payment required - redirect to payment page
+        // Store booking data for payment page
+        localStorage.setItem('pending_booking', JSON.stringify({
+          train_id: data.train_id,
+          train_name: data.train_name,
+          place: bookingData.place,
+          reach_name: bookingData.reach_name,
+          date: bookingData.date,
+          seat_class: data.seat_class,
+          reserved_seats: data.reserved_seats,
+          packages: bookingData.packages,
+          total_amount: data.total_amount,
+          payment_id: data.payment_id,
+          family_data_id: data.family_data_id
+        }));
+        
+        statusDiv.classList.remove('info');
+        statusDiv.classList.add('success');
+        statusDiv.innerHTML = `
+          <div class="success-icon">✓</div>
+          <h3>Booking Created! / பதிவு உருவாக்கப்பட்டது!</h3>
+          <p>${data.message}</p>
+          <p><strong>Total Amount:</strong> ₹${data.total_amount}</p>
+          <p class="redirect-note">Redirecting to payment...</p>
+        `;
+        
+        setTimeout(() => {
+          window.location.href = data.payment_url || `/train-payment?payment_id=${data.payment_id}&family_id=${data.family_data_id}`;
+        }, 2000);
+      } else {
+        // Confirmed booking
+        statusDiv.classList.remove('info');
+        statusDiv.classList.add('success');
+        statusDiv.innerHTML = `
+          <div class="success-icon">✓</div>
+          <h3>Booking Confirmed! / பதிவு உறுதிப்படுத்தப்பட்டது!</h3>
+          <p><strong>Booking ID:</strong> ${data.booking_id || data.family_data_id}</p>
+          <p>${data.message}</p>
+          <p class="redirect-note">Redirecting...</p>
+        `;
+        setTimeout(() => {
+          window.location.href = '/train-booking';
+        }, 3500);
+      }
+    } catch (error) {
+      statusDiv.classList.remove('info', 'success');
+      statusDiv.classList.add('error');
+      const errorMessage = error.message || 'An unexpected error occurred. Please try again.';
+      
+      statusDiv.innerHTML = `
+        <div class="error-icon">✗</div>
+        <h3>Booking Failed / பதிவு தோல்வியடைந்தது</h3>
+        <p>${errorMessage}</p>
+        <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">Please check your details and try again, or contact support if the issue persists.</p>
+      `;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Confirm Booking / பதிவை உறுதிப்படுத்து';
+    }
+  });
+}
+</script>
+{% endblock %}

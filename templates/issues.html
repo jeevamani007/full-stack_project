@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}e-Sevai Issues & Support{% endblock %}
+{% block content %}
+<div class="help-page">
+  <section class="help-hero">
+    <div class="help-hero-content">
+      <p class="eyebrow">Issues & Support / பிரச்சனைகள் மற்றும் ஆதரவு</p>
+      <h1>Report an Issue / பிரச்சனையைப் புகாரளிக்கவும்</h1>
+      <p class="help-intro">
+        Having trouble with the portal? Report technical issues, account problems, or provide feedback. 
+        Our support assistant will help you resolve your concerns.
+      </p>
+      <div class="help-actions">
+        <a href="/" class="btn-primary">Go to Home / வீட்டிற்கு செல்ல</a>
+        <a href="/help" class="btn-secondary">Help Center / உதவி மையம்</a>
+        <a href="/profile" class="btn-secondary">View Profile / சுயவிவரத்தைக் காண்க</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-panel">
+    <div class="info-panel-content">
+      <h2>What can we help with? / எதற்கு உதவலாம்?</h2>
+      <ul class="help-list">
+        <li>Technical issues with the portal / போர்ட்டலில் தொழில்நுட்ப பிரச்சனைகள்</li>
+        <li>Account login or access problems / கணக்கு உள்நுழைவு அல்லது அணுகல் பிரச்சனைகள்</li>
+        <li>Certificate application issues / சான்றிதழ் விண்ணப்ப பிரச்சனைகள்</li>
+        <li>Payment or transaction problems / பணம் செலுத்துதல் அல்லது பரிவர்த்தனை பிரச்சனைகள்</li>
+        <li>General complaints and feedback / பொதுவான புகார்கள் மற்றும் கருத்துக்கள்</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chat-panel" aria-label="e-Sevai issues support chatbot" data-issues-chat-panel>
+    <div class="panel-header">
+      <p class="eyebrow">Support Assistant / ஆதரவு உதவியாளர்</p>
+      <h2>Describe your issue / உங்கள் பிரச்சனையை விவரிக்கவும்</h2>
+    </div>
+    <div class="chat-window" data-issues-chat-window>
+      <div class="chat-bubble assistant">Vanakkam! I'm here to help you with any issues or complaints. Please describe your problem, and I'll assist you. / வணக்கம்! எந்த பிரச்சனைகள் அல்லது புகார்களுக்கும் நான் உதவ தயாராக இருக்கிறேன். உங்கள் பிரச்சனையை விவரிக்கவும், நான் உங்களுக்கு உதவுவேன்.</div>
+    </div>
+    <div class="chat-input">
+      <textarea rows="2" placeholder="Eg: I'm unable to upload my Aadhar document. / எ.கா: எனது ஆதார் ஆவணத்தை பதிவேற்ற முடியவில்லை." data-issues-chat-input></textarea>
+      <button type="button" class="primary" data-issues-chat-send>
+        Send / அனுப்பு
+      </button>
+    </div>
+    <p class="helper-text">
+      Powered by the FastAPI <code>/chat/issues</code> endpoint. Your conversation will be saved for support tracking.
+    </p>
+    <p class="error-text hidden" data-issues-chat-error></p>
+  </section>
+
+  <section class="help-footer-actions">
+    <a href="/" class="btn-primary">Back to Home / வீட்டிற்குத் திரும்பு</a>
+    <a href="/help" class="btn-secondary">Help Center / உதவி மையம்</a>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Issues Chat Functionality
+  (function() {
+    'use strict';
+    
+    const panel = document.querySelector('[data-issues-chat-panel]');
+    if (!panel) return;
+
+    const windowEl = panel.querySelector('[data-issues-chat-window]');
+    const inputEl = panel.querySelector('[data-issues-chat-input]');
+    const sendButton = panel.querySelector('[data-issues-chat-send]');
+    const errorEl = panel.querySelector('[data-issues-chat-error]');
+    
+    if (!windowEl || !inputEl || !sendButton) return;
+
+    const INITIAL_GREETING = 'Vanakkam! I\'m here to help you with any issues or complaints. Please describe your problem, and I\'ll assist you. / வணக்கம்! எந்த பிரச்சனைகள் அல்லது புகார்களுக்கும் நான் உதவ தயாராக இருக்கிறேன். உங்கள் பிரச்சனையை விவரிக்கவும், நான் உங்களுக்கு உதவுவேன்.';
+    const messages = [{ role: 'assistant', content: INITIAL_GREETING }];
+    let isSending = false;
+    let userQuery = null; // Store the first user message as the main query
+
+    // Storage helper
+    const storage = {
+      get: (key) => {
+        try {
+          return sessionStorage.getItem(key) || localStorage.getItem(key);
+        } catch {
+          return null;
+        }
+      }
+    };
+
+    // Build API URL
+    const buildApiUrl = (path) => {
+      const API_BASE = document.body?.dataset.apiBase || `${window.location.protocol}//${window.location.host}/`;
+      try {
+        return new URL(path.replace(/^\//, ''), API_BASE).toString();
+      } catch {
+        return path;
+      }
+    };
+
+    const appendMessage = (role, content) => {
+      const bubble = document.createElement('div');
+      bubble.className = `chat-bubble ${role}`;
+      bubble.textContent = content;
+      windowEl.appendChild(bubble);
+      windowEl.scrollTop = windowEl.scrollHeight;
+    };
+
+    const setError = (message) => {
+      if (message) {
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+      } else {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+      }
+    };
+
+    const sendMessage = async () => {
+      const text = inputEl.value.trim();
+      if (!text || isSending) return;
+
+      // Get login_id from storage
+      const loginId = storage.get('loginId');
+      if (!loginId) {
+        setError('Please login first to report an issue. / பிரச்சனையைப் புகாரளிக்க முதலில் உள்நுழையவும்.');
+        return;
+      }
+
+      setError('');
+      appendMessage('user', text);
+      messages.push({ role: 'user', content: text });
+      
+      // Store first user message as the main query
+      if (!userQuery) {
+        userQuery = text;
+      }
+      
+      inputEl.value = '';
+      
+      isSending = true;
+      const defaultLabel = sendButton.textContent;
+      sendButton.textContent = 'Sending… / அனுப்புகிறது…';
+      sendButton.disabled = true;
+
+      const typingBubble = document.createElement('div');
+      typingBubble.className = 'chat-bubble assistant typing';
+      typingBubble.textContent = 'Typing…';
+      typingBubble.id = 'typing-indicator-' + Date.now();
+      windowEl.appendChild(typingBubble);
+      windowEl.scrollTop = windowEl.scrollHeight;
+
+      // Create AbortController for timeout
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+
+      try {
+        const response = await fetch(buildApiUrl('/chat/issues'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: text,
+            history: messages.slice(-6), // Last 6 messages for context
+            user_query: userQuery, // Main issue query
+            login_id: loginId // Required login_id
+          }),
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+          let errorMessage = 'Unable to connect to support assistant';
+          try {
+            const errorData = await response.json();
+            errorMessage = errorData.detail || errorData.message || errorMessage;
+          } catch {
+            errorMessage = response.statusText || errorMessage;
+          }
+          throw new Error(errorMessage);
+        }
+
+        const data = await response.json();
+        
+        if (!data || !data.reply) {
+          throw new Error('Empty response from server');
+        }
+
+        // Remove typing bubble
+        const typingEl = windowEl.querySelector('.typing');
+        if (typingEl) {
+          typingEl.remove();
+        }
+        
+        appendMessage('assistant', data.reply);
+        messages.push({ role: 'assistant', content: data.reply });
+        
+      } catch (error) {
+        clearTimeout(timeoutId);
+        
+        // Remove typing bubble
+        const typingEl = windowEl.querySelector('.typing');
+        if (typingEl) {
+          typingEl.remove();
+        }
+        
+        // Handle different error types
+        let errorMessage = 'Unable to connect to support assistant';
+        if (error.name === 'AbortError') {
+          errorMessage = 'Request timed out. Please try again. / கோரிக்கை நேரம் முடிந்தது. மீண்டும் முயற்சிக்கவும்.';
+        } else if (error.message) {
+          errorMessage = error.message;
+        }
+        
+        setError(errorMessage);
+        console.error('Issues chat error:', error);
+      } finally {
+        isSending = false;
+        sendButton.textContent = defaultLabel;
+        sendButton.disabled = false;
+      }
+    };
+
+    sendButton.addEventListener('click', sendMessage);
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+  })();
+</script>
+{% endblock %}
+

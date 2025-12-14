@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% block title %}{{ book.name }} · Library{% endblock %}
+{% block content %}
+<style>
+  .reader-wrapper {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .reader-sidebar {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+  }
+
+  .reader-sidebar h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .reader-sidebar dl {
+    margin-top: 1rem;
+  }
+
+  .reader-sidebar dt {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #475467;
+    margin-top: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  .reader-sidebar dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+    color: #0f172a;
+  }
+
+  .page-viewer {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .page-tabs button {
+    border: 1px solid rgba(15, 23, 42, 0.15);
+    background: #f8fafc;
+    border-radius: 999px;
+    padding: 0.35rem 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #0f172a;
+  }
+
+  .page-tabs button.active {
+    background: #0f62fe;
+    color: #fff;
+    border-color: #0f62fe;
+  }
+
+  .page-content {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #0f172a;
+    white-space: pre-wrap;
+    flex: 1;
+  }
+
+  .page-status {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #475467;
+  }
+
+  @media (max-width: 1024px) {
+    .reader-wrapper {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section class="reader-wrapper" data-book-viewer data-book-slug="{{ book.slug }}">
+  <aside class="reader-sidebar">
+    {% if book.image_url %}
+    <img src="{{ book.image_url }}" alt="{{ book.name }}"
+      style="width: 100%; border-radius: 12px; margin-bottom: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    {% endif %}
+    <p class="eyebrow">{{ book.party or "Independent" }}</p>
+    <h1>{{ book.name }}</h1>
+    <p>{{ book.known_for }}</p>
+    <dl>
+      <dt>Birth</dt>
+      <dd>{{ book.birth_date }} · {{ book.birth_place }}</dd>
+      {% if book.death_date %}
+      <dt>Passing</dt>
+      <dd>{{ book.death_date }}{% if book.death_place %} · {{ book.death_place }}{% endif %}</dd>
+      {% endif %}
+      {% if book.roles %}
+      <dt>Roles</dt>
+      <dd>{{ book.roles | join(" · ") }}</dd>
+      {% endif %}
+      {% if book.awards %}
+      <dt>Awards</dt>
+      <dd>{{ book.awards | join(" · ") }}</dd>
+      {% endif %}
+    </dl>
+  </aside>
+  <article class="page-viewer">
+    <div class="page-tabs" role="tablist" aria-label="Book pages">
+      {% for number in page_numbers %}
+      <button type="button" class="{% if number == current_page %}active{% endif %}" data-page-btn
+        data-page="{{ number }}" aria-label="Read page {{ number }}">
+        Page {{ number }}
+      </button>
+      {% endfor %}
+    </div>
+    <div class="page-content" data-page-content>
+      {{ page_content | replace("\n", "<br />") | safe }}
+    </div>
+    <p class="page-status" data-page-status>Showing page {{ current_page }} of {{ page_numbers|length }}</p>
+    <p class="error-text hidden" data-page-error></p>
+  </article>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (() => {
+    // Wait for DOM to be fully loaded
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPagination);
+    } else {
+      initPagination();
+    }
+
+    function initPagination() {
+      const viewer = document.querySelector("[data-book-viewer]");
+      if (!viewer) {
+        console.error("Book viewer element not found");
+        return;
+      }
+
+      const slug = viewer.dataset.bookSlug;
+      if (!slug) {
+        console.error("Book slug not found");
+        return;
+      }
+
+      const pageButtons = viewer.querySelectorAll("[data-page-btn]");
+      const pageContentEl = viewer.querySelector("[data-page-content]");
+      const statusEl = viewer.querySelector("[data-page-status]");
+      const errorEl = viewer.querySelector("[data-page-error]");
+
+      if (!pageButtons.length) {
+        console.error("Page buttons not found");
+        return;
+      }
+
+      if (!pageContentEl) {
+        console.error("Page content element not found");
+        return;
+      }
+
+      if (!statusEl) {
+        console.error("Status element not found");
+        return;
+      }
+
+      const setActiveButton = (page) => {
+        pageButtons.forEach((btn) => {
+          const btnPage = Number(btn.dataset.page);
+          if (btnPage === page) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+      };
+
+      const fetchPage = async (page) => {
+        if (errorEl) {
+          errorEl.classList.add("hidden");
+        }
+        statusEl.textContent = `Loading page ${page}…`;
+
+        try {
+          const response = await fetch(`/api/books/${slug}/pages/${page}`);
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          const data = await response.json();
+
+          if (data.content) {
+            const html = (data.content || "").replace(/\n/g, "<br />");
+            pageContentEl.innerHTML = html;
+          }
+
+          if (data.page_number && data.total_pages) {
+            statusEl.textContent = `Showing page ${data.page_number} of ${data.total_pages}`;
+            setActiveButton(data.page_number);
+
+            // Update URL without page reload
+            const newUrl = `/books/${slug}?page=${data.page_number}`;
+            window.history.pushState({ page: data.page_number }, '', newUrl);
+          }
+        } catch (err) {
+          console.error("Error fetching page:", err);
+          if (errorEl) {
+            errorEl.textContent = "Unable to load this page. Please retry.";
+            errorEl.classList.remove("hidden");
+          }
+          statusEl.textContent = "Please try again.";
+        }
+      };
+
+      // Attach event listeners to all page buttons
+      pageButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const page = Number(btn.dataset.page);
+          if (page && !isNaN(page)) {
+            fetchPage(page);
+          } else {
+            console.error("Invalid page number:", btn.dataset.page);
+          }
+        });
+      });
+    }
+  })();
+</script>
+{% endblock %}

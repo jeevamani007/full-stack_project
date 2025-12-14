@@ -1,0 +1,196 @@
+
+  _id: ObjectId('69313df8db787f67aa64276e'),
+  name: 'kamaraj',
+  birth_date: '1903-07-15',
+  death_date: '1975-10-02',
+  birth_place: 'Virudhupatti, Madras Presidency, British India',
+  death_place: 'Madras, India',
+  roles: [
+    'Chief Minister of Madras State (1954-1963)',
+    'President of Indian National Congress (1964-1967)'
+  ],
+  known_for: "Free education, mid-day meal scheme, major role in building Tamil Nadu's education & infrastructure",
+  party: 'Indian National Congress',
+  awards: [
+    'Bharat Ratna (posthumous)'
+  ],
+  page1: "Annadurai's interest in politics made him join the Justice party in 1935.[14] The Justice party was formed by non-Brahmin elites in 1917.[15] The Justice party originated with the Madras United League which was initially started as a work group that helped non-Brahmin students in Madras with accommodation and later grew into a political party under the efforts of leaders like C. Natesa Mudaliar, P. Theagaraya Chetty and T. M. Nair. The party was named South Indian Liberal Federation (S. I. L. F.) – popularly known as Justice party.[15] The party had been in power in Madras Presidency since self-governance was introduced in 1920, until it was defeated by the Indian National Congress in 1937.[16] By the time Annadurai joined the Justice party, Periyar was the party president. Annadurai served as the sub-editor of the Justice magazine. He later became the editor for Viduthalai (Freedom in English) and was also associated with the Tamil weekly paper, Kudi Arasu. He started his own journal Dravida Nadu (named after the Dravida Nadu – an independent state that the party called for). In 1944, Periyar renamed the Justice party to Dravidar Kazhagam and gave up contesting in the elections.[17]",
+  page2: "During his days in Dravida Kazhagam, Annadurai had supported Periyar's call for an independent Dravida Nadu. The claim for such an independent state stayed alive in the initial days of DMK. E. V. K. Sampath, who had earlier forfeited his inheritance from Periyar to join DMK, saw the call for Dravida Nadu as an unrealistic goal. Responding to Sampath's concern, Annadurai said\n" +
+    '\n' +
+    'We must contest more elections, win more seats and that way, win the confidence of the people; and when it is hot, we can strike and strike hard[23]\n' +
+    '\n' +
+    "Sampath's opposition to using film stars made him cross swords with many other members of the party. Eventually, with looming differences with Annadurai and other leaders on Dravida Nadu, Sampath left the DMK and formed his own party, the Tamil Nationalist Party, in 1961.[20] In 1962, Annadurai said in the Rajya Sabha that Dravidians want the right of self-determination ... We want a separate country for southern India.[24]",
+  page3: 'When India became a republic with its own constitution in 1950, the constitution had given special status to the Hindi language, which was to gain official status after 15 years in 1965. This move was regarded with anxiety by students in Tamil Nadu.[27] Speaking of making Hindi as official language of India, Annadurai said It is claimed that Hindi should be the common language because it is spoken by the majority. Why should we then claim the tiger as our national animal instead of the rat which is so much more numerous? Or the peacock as our national bird when the crow is ubiquitous?.[29] In view of continued threat to impose Hindi, the DMK held an open-air conference against Hindi imposition at Kodambakkam, Chennai in August 1960, which Annadurai presided over. He gave black flags to leading functionaries, to be shown to the President of India during his visit to the state. Sensing an uprising, Prime Minister Jawaharlal Nehru assured in the Parliament that English would continue to be the official language of India, as long as non-Hindi speaking people desire. DMK gave up the plan of showing black flags and Annadurai appealed to the Union Government to bring about a constitutional amendment incorporating the assurance.[20]\n' +
+    '\n' +
+    'With no constitutional amendment done, Annadurai declared 26 January 1965, the 15th Republic Day of India and also the day the Constitution, which in essence enshrined Hindi as the official language of India, came into practice, as a day of mourning. This move was opposed by the then Chief Minister of Madras State, Bhakthavatchalam, as blasphemous. Hence Annadurai, who by then had been trying to shake off the secessionist image of his party, declared 24 January as a day of mourning. He also replaced the slogan of the protests to Down with Hindi; Long live the Republic. Nevertheless, violence broke out on 26 January, initially in Madurai which within days spread throughout the state.[27] Robert Hardgrave Jr, professor of humanities, government and Asian studies, suggests that the elements contributing to the riots were not instigated by DMK or Leftists or even the industrialists, as the Congress government of the state suggested, but were genuine frustrations and discontentment which lay beneath the surface of the people of the state.[27]',
+  page4: 'welcome',
+  page5: 'thank you '
+}
+
+--------------------------
+  _id: ObjectId('693140a8db787f67aa64276f'),
+  name: 'C. N. Annadurai',
+  birth_date: '1909-09-15',
+  death_date: '1969-02-03',
+  birth_place: 'Conjeevaram, Madras Presidency, British India',
+  death_place: 'Madras (now Chennai), India',
+  roles: [
+    'Founder & First General Secretary of DMK',
+    'Chief Minister of Madras State (1967-1969)',
+    'First Chief Minister of Tamil Nadu (1969)'
+  ],
+  known_for: 'Dravidian politics, Tamil social reforms, anti-Hindi agitations, promotion of Tamil language & culture',
+  party: 'DMK',
+  awards: [
+    'porur Chennai'
+  ],
+  page1: "Annadurai's interest in politics made him join the Justice party in 1935.[14] The Justice party was formed by non-Brahmin elites in 1917.[15] The Justice party originated with the Madras United League which was initially started as a work group that helped non-Brahmin students in Madras with accommodation and later grew into a political party under the efforts of leaders like C. Natesa Mudaliar, P. Theagaraya Chetty and T. M. Nair. The party was named South Indian Liberal Federation (S. I. L. F.) – popularly known as Justice party.[15] The party had been in power in Madras Presidency since self-governance was introduced in 1920, until it was defeated by the Indian National Congress in 1937.[16] By the time Annadurai joined the Justice party, Periyar was the party president. Annadurai served as the sub-editor of the Justice magazine. He later became the editor for Viduthalai (Freedom in English) and was also associated with the Tamil weekly paper, Kudi Arasu. He started his own journal Dravida Nadu (named after the Dravida Nadu – an independent state that the party called for). In 1944, Periyar renamed the Justice party to Dravidar Kazhagam and",
+  page2: 'Annadurai was known as one of the best Tamil orators during his time.[9] He developed a style in Tamil public speaking using metaphors and pleasing alliterations, both in spoken and written language. Annadurai was also best known for his extempore speaking ability being very well affluent on rhetoric skills.[31]\n' +
+    '\n' +
+    'He has published several novels, short stories[8] and plays[32] which incorporate political themes.[9] He himself acted[32] in some of his plays during his time in the Dravidar Kazhagam.[33] He introduced movie media as a major organ for propaganda of Dravidian politics.[34] In total Annadurai scripted six screen plays.[33]\n' +
+    '\n' +
+    'His first movie Nallathambi (Good Brother, 1948) which starred N. S. Krishnan promoted cooperative farming and abolition of zamindari system.[33] His novels such as Velaikaari (Servant Maid, 1949) and Or Iravu, which were later made into movies, carried the hallmarks of propaganda for Dravidian politics.[35] On Velaikari, Annadurai said that the movie',
+  page3: "The provincial conference of the DMK was held at Tiruchirappalli in May 1956. Annadurai stepped down from the General Secretaryship of the party, and Nedunchezhian was elected to that position. It was at the Tiruchirappalli conference that the party decided to contest free India's second general elections which were to be held in 1957. The DMK secured 15 Assembly seats and two parliamentary seats.[20] Annadurai was elected from his home constituency, Kanchipuram[20] for the first time to the Madras Legislative Assembly.[9] In that election, the DMK won 15 seats and Annadurai became the leader of the opposition in the state.[8] In 1962, the DMK emerged as the major political party in the state outside the Congress, winning 50 seats in the Assembly.[8] Although Annadurai himself lost the elections, he was nominated as a member of parliament to the upper house (Rajya Sabha).[8][9]\n" +
+    '\n' +
+    'As chief minister\n' +
+    'In 1967, the Congress lost nine states to opposition parties, but it was only in Madras state that a single non-Congress party majority was achieved.[39] The electoral victory of 1967 is also reputed to an electoral fusion among the non-Congress parties to avoid a split in the Opposition votes. Rajagopalachari, a former senior leader of the Congress party, had by then left the Congress and launched the right-wing Swatantra Party. He played a vital role in bringing about the electoral fusion among the opposition parties to align against the Congress.[40] At that time, his cabinet was the youngest in the country.[41]\n' +
+    '\n' +
+    'Annadurai legalised self-respect marriages for the first time in the country. Such marriag',
+  page4: 'On 10 September 1968 Annadurai travelled to New York for medical treatment and he was operated for cancer in the gullet at the Memorial Sloan Kettering Cancer Center. He returned to Chennai in November and continued to address several official functions against medical advice.[47] His health deteriorated further and he died on 3 February 1969.[20] His cancer was attributed to his habit of chewing tobacco.[41] His funeral holds the record for highest number of attendees, as registered with The Guinness Book of Records.[48] An estimated 15 million people attended it.[49] His remains were buried in the northern end of Marina Beach, which is now called Anna Memorial.[50]\n' +
+    '\n' +
+    'Legacy',
+  page5: "After his electoral success with his DMK in 1967, the Congress has not yet returned to power in Tamil Nadu. His government was the first in the country to be from a non-Congress party with full majority.[39] When the DMK later split, with M. G. Ramachandran forming his own Dravidian party, the rebel fragment was named after Annadurai as Anna DMK. Anna Nagar, a residential neighbourhood in Chennai is named after him.[citation needed] Sri Lankan Tamil nationalist leaders and writers are considered to be influenced by Annadurai's chaste Tamil movement.[51] Anna University, a premier institution in science and technology was named after him. DMK's current head office built in 1987 is named after him as Anna Arivalayam.[52] One of the major roads in Chennai was named in his honour, Anna Salai—it was previously called Mount Road, and a statue of Annadurai now stands there.[53] The central government issued a commemorative coin of ₹ 5 denomination to mark the centenary celebrations of him on 15 September 2009 in Chennai.[54] Jawaharlal Nehru hailed him as one of the great parliamentarians for speeches in Rajya Sabha.[55] Selig Harrison, a US-based[56] analyst of South Asian and East Asian politics and journalism[57] commented,"
+}
+-------------------
+
+  _id: ObjectId('69314b41db787f67aa642770'),
+  name: 'Jawaharlal Nehru',
+  birth_date: '1889-11-14',
+  death_date: '1964-05-27',
+  birth_place: 'Allahabad, United Provinces, British India',
+  death_place: 'New Delhi, India',
+  roles: [
+    'First Prime Minister of India (1947-1964)',
+    'President of Indian National Congress (1929, 1936-1937, 1951-1954)',
+    'Leader of Indian Independence Movement'
+  ],
+  known_for: 'Architect of modern India, five-year plans, non-aligned movement, Panchsheel principles, scientific temper, democratic socialism',
+  party: 'Indian National Congress',
+  awards: [
+    'Bharat Ratna (1955)'
+  ],
+  page1: 'Jawaharlal Nehru was born on November 14, 1889, in Allahabad in British India to mother Swarup Rani and father Motilal Nehru, a renowned lawyer and leader of the Indian Independence Movement. He was the eldest of four children, two of whom were girls. A sister, Vijaya Lakshmi Pandit, later became the first woman president of the United Nations General Assembly. Until the age of sixteen, Nehru was educated at home by a series of English governesses and tutors. He went to Harrow, a leading English school, where he stayed for two years, followed by Trinity College, Cambridge, where he took his tripos in Natural Sciences. He was trained in law at the Inner Temple and became a barrister. He returned to India in 1912 and enrolled at the Allahabad High Court.\n' +
+    '\n' +
+    "Nehru met Gandhi for the first time in 1916 at the annual meeting of the Indian National Congress in Lucknow. Although Gandhi was twenty years his senior, neither seems to have made any initially strong impression on the other. Nehru's close association with the Congress Party dates from 1919 in the immediate aftermath of World War I. He was twice imprisoned in connection with the Non-Cooperation Movement of 1920-22. Nehru became the General Secretary of the All India Congress Committee in September 1923. He toured Italy, Switzerland, England, Belgium, Germany and Russia in 1926, attending the Congress of Oppressed Nationalities in Brussels as an official delegate of the Indian National Congress.",
+  page2: "After the Lahore session of the Congress in 1929, Nehru gradually emerged as the paramount leader of the Indian independence movement. Gandhi had shrewdly elevated him to the presidency of the Congress Party over the heads of some of his seniors, hoping that Nehru would draw India's youth into the mainstream of the Congress movement. In 1929, Nehru was elected President of the Lahore Session of the Indian National Congress, where complete independence for the country was adopted as the goal. On December 31, 1929, President Nehru hoisted the flag of independence before a massive public gathering along the banks of the Ravi River.\n" +
+    '\n' +
+    "In 1926, at the Madras Congress, Nehru had been instrumental in committing the Congress to the goal of Independence. While leading a procession against the Simon Commission, he was lathi-charged in Lucknow in 1928. He was imprisoned several times during 1930-35 in connection with the Salt Satyagraha and other movements launched by the Congress. After the protest had gathered steam, he realized the power of salt as a symbol. He completed his 'Autobiography' in Almora Jail on February 14, 1935.\n" +
+    '\n' +
+    "At the outbreak of World War II in September 1939, the viceroy had committed India to war without consulting the autonomous provincial ministries. On August 7, 1942, Nehru moved the historic 'Quit India' resolution at the AICC session in Bombay. On August 8, 1942, he was arrested along with other leaders and taken to Ahmednagar Fort. This was his longest and also his last detention. In all, he suffered imprisonment nine times.",
+  page3: `Upon India's independence on August 15, 1947, Nehru gave a critically acclaimed speech, "Tryst with Destiny," and was sworn in as the Dominion of India's prime minister. He raised the Indian flag at the Red Fort in Delhi. On January 26, 1950, when India became a republic within the Commonwealth of Nations, Nehru became the Republic of India's first prime minister. He served as the country's first prime minister for sixteen years until his death in 1964.\n` +
+    '\n' +
+    "Nehru embarked on an ambitious economic, social, and political reform programme. He promoted a pluralistic multi-party democracy and established parliamentary government. Nehru promoted parliamentary democracy, secularism, and science and technology during the 1950s, powerfully influencing India's arc as a modern nation. He implemented significant economic policies, including a centrally planned economy and the Five-Year Plans aimed at development.\n" +
+    '\n' +
+    "Under Nehru's leadership, the Congress dominated national and state-level politics and won elections in 1951, 1957 and 1962. Nehru was concerned with the plight of the Indian peasantry and sought to build a broad base of support for the national movement. In the years following independence, Nehru frequently turned to his daughter Indira to look after him and manage his personal affairs. Following Patel's death in 1950, Nehru became the most popular and powerful Indian politician.",
+  page4: 'In international affairs, Nehru steered India clear of the two blocs of the Cold War. He led the establishment of the Non-Aligned Movement, a group of nations that did not seek membership in the two main ideological blocs of the Cold War. At the Bandung Conference of African and Asian countries held in Indonesia in 1955, he emerged as a prominent voice for newly independent nations. By the time of the first conference of the Non-Aligned Movement in Belgrade, Yugoslavia in 1961, Nehru had substituted nonalignment for anticolonialism as his most-pressing concern.\n' +
+    '\n' +
+    "Internationally, Nehru's star was in the ascendant until October 1956, when India's attitude on the Hungarian Revolution against the Soviets brought his policy of nonalignment under sharp scrutiny. In the United Nations, India was the only nonaligned country to vote with the Soviet Union on the invasion of Hungary. He adopted a policy of non-alignment in which he professed neutrality, but was criticized when he refused to condemn the Soviet invasion of Hungary in 1956 and later requested foreign aid after China invaded India's northern border in 1962.\n" +
+    '\n' +
+    'He held the position of prime minister until 1963 when he along with other senior ministers in the Nehru cabinet resigned under the Kamaraj plan. The plan, as proposed by Madras Chief Minister K. Kamaraj, was to revert government ministers to party positions after a certain tenure and vice versa.',
+  page5: "The conflict with China, known as the Sino-Indian War, had a deleterious effect on Nehru's health, resulting in a severe stroke in January of 1964. He died in office from a heart attack on May 27, 1964. His birthday is celebrated as Children's Day in India. Jawaharlal Nehru hailed him as one of the great parliamentarians for speeches in Rajya Sabha.\n" +
+    '\n' +
+    "Nehru was a well-regarded author who wrote books such as Letters from a Father to His Daughter in 1929, An Autobiography in 1936, and The Discovery of India in 1946, that have been read around the world. His writings are not just history but a record of India's evolving conscience.\n" +
+    '\n' +
+    "Within India, Nehru's secular approach to politics contrasted with Gandhi's religious and traditionalist attitude. Of all the leaders of the Congress Party, Nehru alone had given serious thought to India's place in the world community. That enabled him not only to educate the Indian populace on foreign affairs before independence but to project his own views on Indian foreign policy when freedom came. When India achieved independence, the image it presented to the world was really Nehru's image.\n" +
+    '\n' +
+    "His descendants, including Indira Gandhi, Rajiv Gandhi, and Rahul Gandhi, have also been prominent Indian leaders. Indira moved into Nehru's official residence to attend to him, and she would virtually become Nehru's chief of staff and constant companion in his travels across India and the world. His legacy as the architect of modern India continues to influence the nation's political, economic and social landscape."
+}
+------------------------
+ _id: ObjectId('69314b74db787f67aa642771'),
+  name: 'Mahatma Gandhi',
+  birth_date: '1869-10-02',
+  death_date: '1948-01-30',
+  birth_place: 'Porbandar, Gujarat, British India',
+  death_place: 'New Delhi, India',
+  roles: [
+    'Father of the Nation',
+    'Leader of Indian Independence Movement',
+    'Pioneer of Satyagraha (nonviolent resistance)',
+    'President of Indian National Congress (1924)'
+  ],
+  known_for: 'Non-violent civil disobedience, Salt March, Quit India Movement, champion of truth and non-violence, Satyagraha philosophy',
+  party: 'Indian National Congress',
+  awards: [
+    'Time Person of the Year (1930)'
+  ],
+  page1: "Mohandas Karamchand Gandhi, popularly known as Mahatma meaning Great Soul, was born on October 2, 1869, in Porbandar, India. He was born to a family of Kashmiri Brahmans noted for their administrative aptitude and scholarship. His father was a local government official working under the suzerainty of the British raj, and his mother was a religious devotee who practiced in the Vaishnavist tradition of Hinduism. Gandhi's family practiced a kind of Vaishnavism that was inflected through the morally rigorous tenets of Jainism, for which concepts such as asceticism and nonviolence are very important. Gandhi married his wife, Kasturba, when he was thirteen, and together they had five children, though their firstborn died shortly after birth.\n" +
+    '\n' +
+    'Gandhi received his early education in India and was educated in law in Britain before moving to South Africa. His experiences there shaped his commitment to civil rights and nonviolent protest. When Gandhi moved to South Africa, he began advocating for the rights of Indian immigrants facing discrimination. It was during his time in South Africa from 1893 to 1914 that Gandhi developed his philosophy of nonviolent resistance called satyagraha, which he used to fight against racial discrimination faced by the Indian community.',
+  page2: 'The term satyagraha was coined and developed by Mahatma Gandhi. The term originated in a competition in the news-sheet Indian Opinion in South Africa in 1906. The word satyagraha is a compound of the Sanskrit words satya meaning truth and agraha meaning polite insistence or holding firmly to. In the context of satyagraha, Truth includes truth in speech as opposed to falsehood, knowledge of what is real as opposed to nonexistent, and good as opposed to evil or bad.\n' +
+    '\n' +
+    "The origins of Satyagraha can be traced back to Gandhi's experiences in South Africa during the early twentieth century. Influenced by various thinkers, including Henry David Thoreau's concept of civil disobedience and Leo Tolstoy's advocacy for non-violence, Gandhi developed Satyagraha as a method to resist oppression through non-violent means. One significant event was the 1906 legislation requiring Indians to carry registration certificates with their fingerprints at all times. In response, Gandhi established the Passive Resistance Association to lead a campaign against the law. This marked the birth of Satyagraha.\n" +
+    '\n' +
+    'Gandhi returned to India in 1914 and found himself already being proclaimed a mahatma. By the autumn of 1920, Gandhi was the dominant figure on the political stage, commanding an influence never before attained by any political leader in India. He refashioned the Indian National Congress into an effective political instrument of Indian nationalism, transforming it from a three-day Christmas-week picnic of the upper middle class into a mass organization with its roots in small towns and villages.',
+  page3: "The Champaran Satyagraha of 1917 was the first satyagraha movement led by Mahatma Gandhi in British India and is considered a historically important rebellion in the Indian independence movement. It was a farmer's uprising that took place in Champaran district of Bihar. The farmers were protesting against having to grow indigo with barely any payment for it. Prompted by the invitation of local peasant Raj Kumar Shukla to investigate the grievances of farmers, Gandhi undertook his initial political endeavor in India. When authorities instructed Gandhi to depart, he defied the order and preferred to face punishment. This pivotal action resulted in a negotiated settlement.\n" +
+    '\n' +
+    "In 1918, Gandhi advocated for higher wages for textile workers in Ahmedabad during the Ahmedabad Mill Strike and urged them to remain non-violent during the strike. After learning of Annie Besant's arrest in 1917, Nehru was moved to join the All India Home Rule League. In April 1919, British troops opened fire on thousands of unarmed civilians who had been protesting recently passed legislation. The Massacre of Amritsar, in which 379 Indians were killed and more than a thousand others were wounded, outraged the nation and further solidified resolve to win India's independence.\n" +
+    '\n' +
+    'During the Non-Cooperation Movement of 1920-22 led by Mahatma Gandhi, mass protests were organized against British rule. The Congress Party had split into two factions, and worst of all, the unity between Hindus and Muslims had dissolved. Gandhi tried to draw the warring communities out of their suspicion and fanaticism by reasoning and persuasion. In December 1924, he was named president of the Congress Party and served for a year.',
+  page4: 'During the mid-1920s, Gandhi took little interest in active politics and was considered a spent force. In 1927, when the British government appointed a constitutional reform commission under Sir John Simon that did not contain a single Indian, the political tempo rose. At the Congress session at Calcutta in December 1928, Gandhi put forth the crucial resolution demanding dominion status from the British government within a year under threat of a nationwide nonviolent campaign for complete independence.\n' +
+    '\n' +
+    'In March 1930, Gandhi launched the Salt March, also called the Dandi March, a satyagraha against the British-imposed tax on salt. Gandhi organized a 241-mile-long protest march to the west coast of Gujarat, where he and his acolytes harvested salt on the shores of the Arabian Sea. Gandhi led the Dandi march from his residence, Sabarmati Ashram near Ahmedabad, to the coastal village of Dandi. As he continued on this 24-day march to produce salt without paying the tax, growing numbers of Indians joined him along the way. When Gandhi broke the salt laws at 6:30 am on April 5, 1930, it sparked large scale acts of civil disobedience by millions of Indians.\n' +
+    '\n' +
+    "By then, Gandhi had become a national icon and was widely referred to as Mahatma. Imprisoned for a year because of the Salt March, he became more influential than ever. He protested discrimination against the untouchables, India's lowest caste, and negotiated for Indian home rule. The Dandi March and the ensuing Dharasana Satyagraha drew worldwide attention to the Indian independence movement through extensive newspaper coverage.",
+  page5: "At the outbreak of World War II, Gandhi initially believed that whatever support was given to the British should be of a nonviolent character. However, he began the Quit India movement in 1942, a campaign to get Britain to voluntarily withdraw from India during World War II. In response to Britain's declaration of India's participation in the war without consulting Indian leaders, members of Congress passed the Quit India resolution on August 8, 1942, demanding political freedom from Britain in exchange for support in the war effort. The following day, the British government arrested all Congress leaders, including Gandhi. Britain refused to withdraw and arrested him yet again. Huge demonstrations ensued.\n" +
+    '\n' +
+    "On August 15, 1947, India finally gained its independence. Following Gandhi's assassination in January 1948, India was placed firmly in a nonaligned, democratic path. The victory was marred by the fact that sectarian violence in India between Hindus and Muslims necessitated the creation of two independent states, India and Pakistan, as opposed to a single unified India. Gandhi was assassinated on January 30, 1948, in New Delhi.\n" +
+    '\n' +
+    "Mahatma Gandhi's philosophy lived on in the messages of reformers worldwide. Activists such as Martin Luther King Jr borrowed heavily from Gandhi's practice of nonviolence and civil disobedience to achieve their own social equality aims. The Satyagraha movements led by Gandhi had profound and lasting impacts on the Indian independence struggle. The principles of Satyagraha inspired various civil rights movements worldwide, including the American Civil Rights Movement and the Anti-Apartheid Struggle in South Africa led by Nelson Mandela. The freedom that Gandhi's movement won for India sounded a death knell for Britain's other colonial enterprises in Asia and Africa. The legacy of Satyagraha continues to resonate today, serving as a framework for peaceful protests and movements for justice and equality globally."
+}
+-------------------
+ _id: ObjectId('69314b97db787f67aa642772'),
+  name: 'Narendra Modi',
+  birth_date: '1950-09-17',
+  death_date: null,
+  birth_place: 'Vadnagar, Bombay State, India',
+  death_place: null,
+  roles: [
+    '14th Prime Minister of India (2014-present)',
+    'Chief Minister of Gujarat (2001-2014)',
+    'Member of Parliament, Lok Sabha (Varanasi)'
+  ],
+  known_for: 'Digital India, Swachh Bharat Abhiyan, Make in India, GST implementation, economic reforms, foreign policy initiatives, third consecutive term as PM',
+  party: 'Bharatiya Janata Party (BJP)',
+  awards: [
+    'Order of Abdulaziz Al Saud (Saudi Arabia, 2016)',
+    'Order of Zayed (UAE, 2019)',
+    'Legion of Merit (USA, 2020)',
+    'Order of the Druk Gyalpo (Bhutan, 2021)',
+    'Grand Cross of the Legion of Honour (France, 2023)'
+  ],
+  page1: 'Narendra Damodardas Modi was born on September 17, 1950, in Vadnagar, a small town in northern Gujarat. His family belonged to the other backward class, which is among the marginalised sections of society. He grew up in a poor but loving family without a spare rupee. His family was engaged in the grocery business, and financial struggles were part of daily life. The initial hardships of life not only taught him the value of hard work but also exposed him to the avoidable sufferings of the common people. This inspired him from a very young age to immerse himself in service of people and the nation.\n' +
+    '\n' +
+    'Modi completed his primary and higher secondary schooling in Vadnagar. Teachers recall him as a bright and curious student with a deep interest in debates and theatre. At the age of seventeen, he left home to travel across India. For two years, he travelled across the expansive landscape of India exploring various cultures. When he returned home, he was a changed man with a clear aim of what he wanted to achieve in life. He went to Ahmedabad and joined the Rashtriya Swayamsevak Sangh in 1972. He was introduced to the RSS at the age of eight, becoming a full-time worker for the organisation in Gujarat in 1971.\n' +
+    '\n' +
+    'Modi completed his Master of Arts degree in Political Science from Gujarat University in Ahmedabad in 1983. It was a tough routine for Narendra Modi in Ahmedabad since 1972 when he became a Pracharak for RSS. His day began at 5 am and went on till late night. The late 1970s also saw a young Narendra Modi join the movement to restore Democracy in India which was reeling under Emergency.',
+  page2: "The RSS assigned Modi to the BJP in 1985, and he rose through the party hierarchy. When Modi joined the BJP in 1987, the Gujarat branch of the party appointed him general secretary. Over the subsequent years, Narendra Modi had a crucial role in expanding the party's influence in the state dramatically. Modi's organisational skills and political strategy helped the BJP secure a major win in the Gujarat Legislative Assembly Elections of 1995, enabling the party to form its first-ever government in the state. In 1990, Modi was one of the BJP members who participated in a coalition government in the state.\n" +
+    '\n' +
+    "In 1995, Modi took on the role of secretary for the BJP's national organization in New Delhi, then rose to become its general secretary in 1998. As BJP's General Secretary Organisation, he worked to ensure the BJP won the 1998 Lok Sabha elections. He held this position until October 2001, when he replaced Keshubhai Patel as Gujarat's chief minister following Patel's criticized handling of the Bhuj earthquake aftermath, which claimed over twenty thousand lives.\n" +
+    '\n' +
+    "It was in September 2001 that Mr. Modi received a phone call from then Prime Minister Vajpayee which opened a new chapter in his life, taking him from the rough and tumble of Organizational Politics to the world of Governance. Modi's entry into electoral politics came in February 2002 with a by-election that secured him a seat in the Gujarat state assembly. Narendra Modi's transition from the world of Political Organizing to the realm of Administration and Governance neither had the luxury of time nor the benefit of training. Modi had to learn the ropes of Administration while on the job right from Day One.",
+  page3: "Modi's political career as Chief Minister was marked by both controversy and achievements. His role during communal riots that engulfed Gujarat in 2002 was particularly questioned. He was accused of condoning the violence or doing little to stop the killing of more than one thousand people, mostly Muslims, that ensued after dozens of Hindu passengers died when their train was set on fire in the city of Godhra. In 2005, the United States declined to issue him a diplomatic visa on the grounds that he was responsible for the 2002 riots, and the United Kingdom also criticized his role in the riots.\n" +
+    '\n' +
+    'As Chief Minister of Gujarat from 2001 to 2014, Modi branded Gujarat as Vibrant Gujarat, highlighting economic growth and infrastructure development. His government received awards from both National and International media for performance. During his tenure, he implemented various reforms focused on economic development, though critics pointed to persistent challenges in poverty, malnutrition, and literacy rates in certain areas.\n' +
+    '\n' +
+    "Modi's approach to governance has always been viewed as being above politics. Modi never let political differences get in the way of pursuing solutions to developmental challenges. His performance as Chief Minister and his development-focused governance gained him recognition as a dynamic administrator. The finest manifestation of Modi's philosophy of Minimum Government, Maximum Governance became his signature approach to administration.",
+  page4: "After a vigorous campaign in which Modi portrayed himself as a pragmatic candidate who could turn around India's underperforming economy, he and the BJP were victorious in the 2014 Lok Sabha elections. The BJP won a clear majority of seats in the chamber, the first time that a political party secured such an absolute majority since the elections of 1984. Modi was sworn in as Prime Minister on May 26, 2014. Soon after he took office, his government embarked on several reforms, including campaigns to improve India's transportation infrastructure and to liberalize rules on direct foreign investment in the country.\n" +
+    '\n' +
+    "Under Modi's leadership, major initiatives were launched including Digital India to transform India into a digitally empowered society by improving online infrastructure and promoting digital literacy. The Swachh Bharat Abhiyan was launched to promote cleanliness across the nation. Make in India was introduced to encourage domestic and international companies to manufacture products in India, aiming to boost the manufacturing sector and create jobs. The Goods and Services Tax was implemented to streamline India's complex tax structure into a single unified tax system.\n" +
+    '\n' +
+    "Modi scored significant diplomatic achievements, hosting visits from world leaders and making successful visits to numerous countries. In 2014, Forbes Magazine ranked him the fifteenth Most-Powerful Person in the World. He was ranked fifth on Fortune Magazine's first annual list of the World's Greatest Leaders in 2015. During his premiership, India rose to the hundredth rank in the 2018 Ease of Doing Business ranking by the World Bank.",
+  page5: "In 2019, Modi's BJP, along with the BJP-led NDA alliance, secured another majority in the general elections, marking his second consecutive term. Modi fulfilled a longtime BJP promise by announcing the new Ram Mandir in October 2023 and presiding over the consecration ceremony on January 22, 2024. At the COP26 conference, Modi announced India would target carbon neutrality by 2070 and expand its renewable energy capacity. Indian environmentalists and economists applauded the decision, describing it as bold climate action. India has become the only major economy to be on track to meet its Paris Agreement goals.\n" +
+    '\n' +
+    "Shri Narendra Modi was sworn in as India's Prime Minister for the third time on June 9, 2024, following another decisive victory in the 2024 Parliamentary elections. This victory marked the third consecutive term for Modi, further solidifying his leadership. Although the BJP didn't achieve a majority on its own in the 2024 Lok Sabha elections, the NDA alliance won 293 seats out of 543. He became the first leader since Jawaharlal Nehru to serve three consecutive terms as Prime Minister.\n" +
+    '\n' +
+    "Modi's tenure has been marked by several key achievements including the PM Awas Yojana under which over 4.2 crore houses were sanctioned between 2014 and 2024. The PM Kisan Samman Nidhi was launched providing monetary incentives for farmers. Leading international agencies have noted that under Modi's leadership, India has been eliminating poverty at record pace. According to NITI Aayog's report, almost 25 crore people escaped multidimensional poverty in the last nine years. Modi's third term is expected to build on the foundations laid during his previous tenures, with renewed emphasis on technological innovation, infrastructure development, and international diplomacy, further positioning India as a global powerhouse."
+}

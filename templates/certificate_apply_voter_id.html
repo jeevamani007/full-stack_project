@@ -1,0 +1,368 @@
+{% extends "base.html" %}
+{% block title %}Apply for Voter ID Certificate - e-Sevai{% endblock %}
+{% block content %}
+<div class="certificate-apply-page">
+  <div class="apply-hero">
+    <h1>Apply for Voter ID Certificate / வாக்காளர் அடையாள சான்றிதழ் விண்ணப்பம்</h1>
+    <p class="apply-subtitle">Fill in your details and upload required documents. Email verification required.</p>
+  </div>
+
+  <form class="certificate-form" id="voter-id-certificate-form" enctype="multipart/form-data">
+    <input type="hidden" name="login_id" id="login-id-input" />
+    <input type="hidden" name="certificate_type" value="voter-id" />
+
+    <!-- Personal Information Section -->
+    <div class="form-section">
+      <h2 class="section-title">Personal Information / தனிப்பட்ட தகவல்</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="full_name">Full Name / முழு பெயர் <span class="required">*</span></label>
+          <input type="text" id="full_name" name="full_name" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label for="date_of_birth">Date of Birth / பிறந்த தேதி <span class="required">*</span></label>
+          <input type="date" id="date_of_birth" name="date_of_birth" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="gender">Gender / பாலினம் <span class="required">*</span></label>
+          <select id="gender" name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male / ஆண்</option>
+            <option value="Female">Female / பெண்</option>
+            <option value="Other">Other / பிற</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pincode">Pincode / அஞ்சல் குறியீடு <span class="required">*</span></label>
+          <input type="text" id="pincode" name="pincode" required placeholder="Enter 6-digit pincode" pattern="[0-9]{6}" maxlength="6" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="current_address">Current Address (House/Street/Locality) / தற்போதைய முகவரி <span class="required">*</span></label>
+        <textarea id="current_address" name="current_address" rows="3" required placeholder="Enter house number, street, locality"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">Town/City / நகரம் <span class="required">*</span></label>
+          <input type="text" id="city" name="city" required placeholder="Enter town or city name" />
+        </div>
+        <div class="form-group">
+          <label for="district">District / மாவட்டம் <span class="required">*</span></label>
+          <input type="text" id="district" name="district" required placeholder="Enter district name" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Email Verification Section -->
+    <div class="form-section">
+      <h2 class="section-title">Email Verification / மின்னஞ்சல் சரிபார்ப்பு</h2>
+      
+      <div class="form-group">
+        <label for="email">Email ID / மின்னஞ்சல் ஐடி <span class="required">*</span></label>
+        <div style="display: flex; gap: 10px; align-items: flex-end;">
+          <input type="email" id="email" name="email" required placeholder="Enter your email address" style="flex: 1;" />
+          <button type="button" id="send-otp-btn" class="btn-secondary" style="white-space: nowrap;">Send OTP / OTP அனுப்ப</button>
+        </div>
+        <p class="file-hint" id="otp-status" style="margin-top: 5px; color: #666;"></p>
+      </div>
+
+      <div class="form-group" id="otp-verification-group" style="display: none;">
+        <label for="otp">Enter OTP / OTP உள்ளிடவும் <span class="required">*</span></label>
+        <div style="display: flex; gap: 10px; align-items: flex-end;">
+          <input type="text" id="otp" name="otp" placeholder="Enter 6-digit OTP" pattern="[0-9]{6}" maxlength="6" style="flex: 1;" />
+          <button type="button" id="verify-otp-btn" class="btn-secondary" style="white-space: nowrap;">Verify OTP / OTP சரிபார்</button>
+        </div>
+        <p class="file-hint" id="otp-verify-status" style="margin-top: 5px; color: #666;"></p>
+      </div>
+    </div>
+
+    <!-- Document Upload Section -->
+    <div class="form-section">
+      <h2 class="section-title">Required Documents / தேவையான ஆவணங்கள்</h2>
+
+      <div class="form-group">
+        <label for="photo">Photo (Passport Size) / பாஸ்போர்ட் அளவு புகைப்படம் <span class="required">*</span></label>
+        <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png" required />
+        <p class="file-hint">Accepted formats: JPG, JPEG, PNG (Max 2MB, Passport size: 2x2 inches or 51x51 mm)</p>
+        <p class="file-hint" id="photo-size-info" style="color: #666; margin-top: 5px;"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="proof_age">Proof of Age (Upload) / வயது சான்று பதிவேற்றவும் <span class="required">*</span></label>
+        <input type="file" id="proof_age" name="proof_age" accept=".pdf,.jpg,.jpeg,.png" required />
+        <p class="file-hint">Accepted formats: PDF, JPG, JPEG, PNG (Max 5MB)</p>
+      </div>
+
+      <div class="form-group">
+        <label for="proof_address">Proof of Address (Upload) / முகவரி சான்று பதிவேற்றவும் <span class="required">*</span></label>
+        <input type="file" id="proof_address" name="proof_address" accept=".pdf,.jpg,.jpeg,.png" required />
+        <p class="file-hint">Accepted formats: PDF, JPG, JPEG, PNG (Max 5MB)</p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" id="submit-btn" disabled>Submit Application / விண்ணப்பத்தை சமர்ப்பிக்க</button>
+      <a href="/certificates" class="btn-secondary">Cancel / ரத்துசெய்</a>
+    </div>
+
+    <div class="submit-status hidden" id="submit-status"></div>
+  </form>
+</div>
+
+<script>
+const getStoredLoginId = () => {
+  try {
+    return sessionStorage.getItem('loginId') ||
+           localStorage.getItem('loginId') ||
+           sessionStorage.getItem('login_id') ||
+           localStorage.getItem('login_id');
+  } catch {
+    return null;
+  }
+};
+
+let emailVerified = false;
+let otpSent = false;
+
+// Photo size detection
+document.getElementById('photo')?.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  const sizeInfo = document.getElementById('photo-size-info');
+  
+  if (file) {
+    const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
+    sizeInfo.textContent = `File size: ${fileSizeMB} MB`;
+    
+    if (file.size > 2 * 1024 * 1024) {
+      sizeInfo.style.color = '#dc3545';
+      sizeInfo.textContent += ' (File too large! Maximum 2MB allowed)';
+      e.target.value = '';
+    } else {
+      sizeInfo.style.color = '#28a745';
+      
+      // Check image dimensions if it's an image
+      if (file.type.startsWith('image/')) {
+        const img = new Image();
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          img.onload = function() {
+            const width = img.width;
+            const height = img.height;
+            sizeInfo.textContent += ` | Dimensions: ${width}x${height} pixels`;
+            
+            // Check if it's approximately passport size (2x2 inches = 51x51mm at 300 DPI = 600x600 pixels)
+            // Allow some tolerance: 400x400 to 800x800 pixels
+            if (width < 400 || height < 400 || width > 800 || height > 800) {
+              sizeInfo.style.color = '#ff9800';
+              sizeInfo.textContent += ' (Recommended: Passport size 2x2 inches / 51x51mm)';
+            }
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  } else {
+    sizeInfo.textContent = '';
+  }
+});
+
+// Send OTP
+document.getElementById('send-otp-btn')?.addEventListener('click', async function() {
+  const emailInput = document.getElementById('email');
+  const email = emailInput.value.trim();
+  const statusEl = document.getElementById('otp-status');
+  const sendBtn = this;
+  
+  if (!email) {
+    statusEl.textContent = 'Please enter email address';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    statusEl.textContent = 'Please enter a valid email address';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending...';
+  statusEl.textContent = 'Sending OTP to your email...';
+  statusEl.style.color = '#666';
+  
+  try {
+    const response = await fetch('/api/certificate/voter-id/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || data.message || 'Failed to send OTP');
+    }
+    
+    statusEl.textContent = 'OTP sent successfully! Check your email.';
+    statusEl.style.color = '#28a745';
+    otpSent = true;
+    document.getElementById('otp-verification-group').style.display = 'block';
+    document.getElementById('otp').focus();
+  } catch (error) {
+    statusEl.textContent = error.message;
+    statusEl.style.color = '#dc3545';
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Send OTP / OTP அனுப்ப';
+  }
+});
+
+// Verify OTP
+document.getElementById('verify-otp-btn')?.addEventListener('click', async function() {
+  const emailInput = document.getElementById('email');
+  const otpInput = document.getElementById('otp');
+  const email = emailInput.value.trim();
+  const otp = otpInput.value.trim();
+  const statusEl = document.getElementById('otp-verify-status');
+  const verifyBtn = this;
+  
+  if (!email || !otp) {
+    statusEl.textContent = 'Please enter email and OTP';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  if (otp.length !== 6 || !/^\d{6}$/.test(otp)) {
+    statusEl.textContent = 'Please enter a valid 6-digit OTP';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  verifyBtn.disabled = true;
+  verifyBtn.textContent = 'Verifying...';
+  statusEl.textContent = 'Verifying OTP...';
+  statusEl.style.color = '#666';
+  
+  try {
+    const response = await fetch('/api/certificate/voter-id/verify-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, otp: otp })
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || data.message || 'OTP verification failed');
+    }
+    
+    statusEl.textContent = '✓ Email verified successfully!';
+    statusEl.style.color = '#28a745';
+    emailVerified = true;
+    document.getElementById('submit-btn').disabled = false;
+    verifyBtn.disabled = true;
+    otpInput.disabled = true;
+  } catch (error) {
+    statusEl.textContent = error.message;
+    statusEl.style.color = '#dc3545';
+    verifyBtn.disabled = false;
+  } finally {
+    verifyBtn.textContent = 'Verify OTP / OTP சரிபார்';
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const loginId = getStoredLoginId();
+  const loginIdInput = document.getElementById('login-id-input');
+  if (loginId && loginIdInput) {
+    loginIdInput.value = loginId.trim();
+  }
+});
+
+const voterIdForm = document.getElementById('voter-id-certificate-form');
+if (voterIdForm) {
+  voterIdForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!emailVerified) {
+      alert('Please verify your email with OTP before submitting. / சமர்ப்பிக்க முன் OTP மூலம் உங்கள் மின்னஞ்சலை சரிபார்க்கவும்.');
+      return;
+    }
+
+    const loginId = (getStoredLoginId() || '').trim();
+    if (!loginId) {
+      alert('Please login first to apply for certificate. / சான்றிதழுக்கு விண்ணப்பிக்க முதலில் உள்நுழையவும்.');
+      window.location.href = '/#login';
+      return;
+    }
+
+    const loginInput = document.getElementById('login-id-input');
+    if (loginInput) {
+      loginInput.value = loginId;
+    }
+
+    const submitBtn = document.getElementById('submit-btn');
+    const statusDiv = document.getElementById('submit-status');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting... / சமர்ப்பிக்கிறது...';
+    statusDiv.classList.remove('hidden', 'success', 'error');
+    statusDiv.classList.add('info');
+    statusDiv.innerHTML = '<div class="loader-spinner" style="margin:0 auto 10px;"></div><p>Submitting voter ID certificate application...</p>';
+
+    const formData = new FormData(voterIdForm);
+    formData.set('login_id', loginId);
+
+    try {
+      const response = await fetch('/api/certificate/apply/voter-id', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        let errorMsg = 'Unable to submit application';
+        if (data.detail) {
+          errorMsg = typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail);
+        } else if (data.message) {
+          errorMsg = typeof data.message === 'string' ? data.message : JSON.stringify(data.message);
+        }
+        throw new Error(errorMsg);
+      }
+
+      statusDiv.classList.remove('info');
+      statusDiv.classList.add('success');
+      statusDiv.innerHTML = `
+        <div class="success-icon">✓</div>
+        <h3>Voter ID Certificate Application Submitted!</h3>
+        <p><strong>Application ID:</strong> ${data.application_id}</p>
+        <p>Our verification team will review your application within 2 working days. You will receive notification once approved.</p>
+        <p class="redirect-note">Redirecting to dashboard...</p>
+      `;
+
+      setTimeout(() => {
+        window.location.href = '/certificate/dashboard';
+      }, 3500);
+    } catch (error) {
+      statusDiv.classList.remove('info', 'success');
+      statusDiv.classList.add('error');
+      statusDiv.innerHTML = `
+        <div class="error-icon">✗</div>
+        <h3>Submission Failed</h3>
+        <p>${error.message}</p>
+      `;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application / விண்ணப்பத்தை சமர்ப்பிக்க';
+    }
+  });
+}
+</script>
+{% endblock %}

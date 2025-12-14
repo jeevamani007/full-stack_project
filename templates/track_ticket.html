@@ -1,0 +1,589 @@
+{% extends "base.html" %}
+{% block title %}Track Your Ticket - e-Sevai{% endblock %}
+{% block content %}
+<div class="track-ticket-page">
+  <div class="page-header">
+    <h1>Track Your Ticket / உங்கள் டிக்கெட்டைக் கண்டறியவும்</h1>
+    <p class="page-subtitle">Enter your email to view and manage your train bookings</p>
+  </div>
+
+  <div class="track-form-container">
+    <!-- Email Verification Section -->
+    <div class="verification-section" id="email-verification-section">
+      <h2>Email Verification / மின்னஞ்சல் சரிபார்ப்பு</h2>
+      
+      <div class="form-group">
+        <label for="track_email">Email ID / மின்னஞ்சல் ஐடி <span class="required">*</span></label>
+        <div style="display: flex; gap: 10px; align-items: flex-end;">
+          <input type="email" id="track_email" name="track_email" required placeholder="Enter your email address" style="flex: 1;" />
+          <button type="button" id="send-track-otp-btn" class="btn-secondary" style="white-space: nowrap;">Send OTP / OTP அனுப்ப</button>
+        </div>
+        <p class="file-hint" id="track-otp-status" style="margin-top: 5px; color: #666;"></p>
+      </div>
+
+      <div class="form-group" id="track-otp-verification-group" style="display: none;">
+        <label for="track_otp">Enter OTP / OTP உள்ளிடவும் <span class="required">*</span></label>
+        <div style="display: flex; gap: 10px; align-items: flex-end;">
+          <input type="text" id="track_otp" name="track_otp" placeholder="Enter 6-digit OTP" pattern="[0-9]{6}" maxlength="6" style="flex: 1;" />
+          <button type="button" id="verify-track-otp-btn" class="btn-secondary" style="white-space: nowrap;">Verify OTP / OTP சரிபார்</button>
+        </div>
+        <p class="file-hint" id="track-otp-verify-status" style="margin-top: 5px; color: #666;"></p>
+      </div>
+    </div>
+
+    <!-- Tickets Display Section -->
+    <div class="tickets-section" id="tickets-section" style="display: none;">
+      <h2>Your Tickets / உங்கள் டிக்கெட்டுகள்</h2>
+      <div id="tickets-list">
+        <!-- Tickets will be loaded here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.track-ticket-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--surface-light);
+  min-height: calc(100vh - 200px);
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.1) 0%, rgba(0, 0, 128, 0.1) 100%);
+  border-radius: 16px;
+  border: 2px solid rgba(255, 153, 51, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  font-weight: 800;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.page-subtitle {
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.track-form-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.verification-section {
+  margin-bottom: 2rem;
+}
+
+.verification-section h2 {
+  font-size: 1.5rem;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.required {
+  color: #dc3545;
+}
+
+.btn-secondary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: #6b7280;
+  color: white;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #4b5563;
+}
+
+.btn-secondary:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.tickets-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid #e5e7eb;
+}
+
+.tickets-section h2 {
+  font-size: 1.5rem;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+}
+
+.ticket-card {
+  background: #fff;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.ticket-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.ticket-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.ticket-status {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-confirmed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-waiting {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 1.1rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.seat-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.seat-badge {
+  background: #3b82f6;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ticket-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+}
+
+.refund-info {
+  background: #f0fdf4;
+  border: 2px solid #10b981;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.refund-info h4 {
+  color: #065f46;
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+}
+
+.refund-info p {
+  color: #047857;
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #6b7280;
+}
+
+.empty-state h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+</style>
+
+<script>
+let emailVerified = false;
+let verifiedEmail = '';
+
+// Send OTP for ticket tracking
+document.getElementById('send-track-otp-btn')?.addEventListener('click', async function() {
+  const emailInput = document.getElementById('track_email');
+  const email = emailInput.value.trim();
+  const statusEl = document.getElementById('track-otp-status');
+  const sendBtn = this;
+  
+  if (!email) {
+    statusEl.textContent = 'Please enter email address';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    statusEl.textContent = 'Please enter a valid email address';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending...';
+  statusEl.textContent = 'Sending OTP to your email...';
+  statusEl.style.color = '#666';
+  
+  try {
+    const response = await fetch('/api/track-ticket/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || data.message || 'Failed to send OTP');
+    }
+    
+    statusEl.textContent = 'OTP sent successfully! Check your email.';
+    statusEl.style.color = '#28a745';
+    document.getElementById('track-otp-verification-group').style.display = 'block';
+    document.getElementById('track_otp').focus();
+  } catch (error) {
+    statusEl.textContent = error.message;
+    statusEl.style.color = '#dc3545';
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Send OTP / OTP அனுப்ப';
+  }
+});
+
+// Verify OTP for ticket tracking
+document.getElementById('verify-track-otp-btn')?.addEventListener('click', async function() {
+  const emailInput = document.getElementById('track_email');
+  const otpInput = document.getElementById('track_otp');
+  const email = emailInput.value.trim();
+  const otp = otpInput.value.trim();
+  const statusEl = document.getElementById('track-otp-verify-status');
+  const verifyBtn = this;
+  
+  if (!email || !otp) {
+    statusEl.textContent = 'Please enter email and OTP';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  if (otp.length !== 6 || !/^\d{6}$/.test(otp)) {
+    statusEl.textContent = 'Please enter a valid 6-digit OTP';
+    statusEl.style.color = '#dc3545';
+    return;
+  }
+  
+  verifyBtn.disabled = true;
+  verifyBtn.textContent = 'Verifying...';
+  statusEl.textContent = 'Verifying OTP...';
+  statusEl.style.color = '#666';
+  
+  try {
+    const response = await fetch('/api/track-ticket/verify-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, otp: otp })
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || data.message || 'OTP verification failed');
+    }
+    
+    statusEl.textContent = '✓ Email verified successfully!';
+    statusEl.style.color = '#28a745';
+    emailVerified = true;
+    verifiedEmail = email;
+    verifyBtn.disabled = true;
+    otpInput.disabled = true;
+    
+    // Show tickets
+    document.getElementById('email-verification-section').style.display = 'none';
+    document.getElementById('tickets-section').style.display = 'block';
+    renderTickets(data.tickets || []);
+  } catch (error) {
+    statusEl.textContent = error.message;
+    statusEl.style.color = '#dc3545';
+    verifyBtn.disabled = false;
+  } finally {
+    verifyBtn.textContent = 'Verify OTP / OTP சரிபார்';
+  }
+});
+
+function renderTickets(tickets) {
+  const listEl = document.getElementById('tickets-list');
+  
+  if (tickets.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <h2>No Tickets Found</h2>
+        <p>No tickets found for this email address.</p>
+      </div>
+    `;
+    return;
+  }
+  
+  listEl.innerHTML = tickets.map(ticket => {
+    const statusClass = `status-${ticket.booking_status || 'pending'}`;
+    const statusText = (ticket.booking_status || 'pending').replace('_', ' ').toUpperCase();
+    
+    return `
+      <div class="ticket-card" data-family-id="${ticket.family_data_id || ''}">
+        <div class="ticket-header">
+          <h2 class="ticket-title">${ticket.train_name} ${ticket.train_id ? `(${ticket.train_id})` : ''}</h2>
+          <span class="ticket-status ${statusClass}">${statusText}</span>
+        </div>
+        
+        ${ticket.booking_status === 'waiting' ? `
+          <div class="detail-item">
+            <span class="detail-label">Waiting Number</span>
+            <span class="detail-value">${ticket.waiting_number || 'N/A'}</span>
+          </div>
+          <p style="color: #6b7280; margin-top: 1rem;">Your booking is on the waiting list. You will be notified when seats become available.</p>
+        ` : `
+          <div class="ticket-details">
+            <div class="detail-item">
+              <span class="detail-label">From</span>
+              <span class="detail-value">${ticket.place || 'N/A'}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">To</span>
+              <span class="detail-value">${ticket.reach_name || 'N/A'}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Travel Date</span>
+              <span class="detail-value">${ticket.travel_date || ticket.booking_date}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Departure</span>
+              <span class="detail-value">${ticket.move_time || 'N/A'}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Arrival</span>
+              <span class="detail-value">${ticket.reach_time || 'N/A'}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Seat Class</span>
+              <span class="detail-value">${ticket.seat_class || 'N/A'}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Total Amount</span>
+              <span class="detail-value">₹${ticket.total_amount || 0}</span>
+            </div>
+          </div>
+          
+          ${ticket.seat_numbers && ticket.seat_numbers.length > 0 ? `
+            <div class="detail-item">
+              <span class="detail-label">Seat Numbers</span>
+              <div class="seat-numbers">
+                ${ticket.seat_numbers.map(seat => `<span class="seat-badge">${seat}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+          
+          ${ticket.refund_info ? `
+            <div class="refund-info">
+              <h4>✓ Refund Processed</h4>
+              <p><strong>Refund Amount:</strong> ₹${ticket.refund_info.refund_amount}</p>
+              ${ticket.refund_info.refund_date ? `<p><strong>Refund Date:</strong> ${ticket.refund_info.refund_date}</p>` : ''}
+              <p>Your refund has been processed successfully.</p>
+            </div>
+          ` : ''}
+          
+          <div class="ticket-actions">
+            ${ticket.download_available && ticket.family_data_id ? `
+              <button class="btn btn-primary" onclick="downloadTicket('${ticket.family_data_id}')">
+                Download Ticket
+              </button>
+            ` : ''}
+            ${ticket.cancel_available && ticket.family_data_id ? `
+              <button class="btn btn-danger" onclick="cancelTicket('${ticket.family_data_id}', '${ticket.train_name}', '${verifiedEmail}')">
+                Cancel Booking
+              </button>
+            ` : ''}
+          </div>
+        `}
+      </div>
+    `;
+  }).join('');
+}
+
+async function cancelTicket(familyDataId, trainName, email) {
+  if (!confirm(`Are you sure you want to cancel your booking for ${trainName}? This action cannot be undone.`)) {
+    return;
+  }
+  
+  if (!email) {
+    alert('Email not found. Please verify your email again.');
+    return;
+  }
+  
+  try {
+    const response = await fetch('/api/train-booking/cancel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        family_data_id: parseInt(familyDataId),
+        login_id: email  // Use email as identifier for track-ticket flow
+      })
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || 'Failed to cancel booking');
+    }
+    
+    alert(`Booking cancelled successfully.${data.refund_processed ? ` Refund of ₹${data.refund_amount} will be processed.` : ''}`);
+    
+    // Reload tickets by calling the verify endpoint again (user needs to re-enter OTP)
+    // For better UX, we could store a session token, but for now, show message
+    if (confirm('Would you like to view updated tickets? You will need to verify your email again.')) {
+      location.reload();
+    }
+  } catch (error) {
+    alert(`Error cancelling booking: ${error.message}`);
+  }
+}
+
+async function downloadTicket(familyDataId) {
+  if (!verifiedEmail) {
+    alert('Please verify your email first.');
+    return;
+  }
+  
+  try {
+    const url = `/api/train-booking/download/${familyDataId}?login_id=${encodeURIComponent(verifiedEmail)}`;
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `ticket_${familyDataId}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch (error) {
+    alert(`Error downloading ticket: ${error.message}`);
+  }
+}
+</script>
+{% endblock %}
+

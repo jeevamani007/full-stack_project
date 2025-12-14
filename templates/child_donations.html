@@ -1,0 +1,372 @@
+{% extends "base.html" %}
+{% block title %}Child Donations - e-Sevai{% endblock %}
+{% block content %}
+<div class="child-donations-page">
+  <!-- Hero Section -->
+  <section class="donation-hero">
+    <div class="donation-hero-content">
+      <p class="eyebrow">Support Children / குழந்தைகளை ஆதரிக்க</p>
+      <h1>Meet the Children Who Need Your Help</h1>
+      <p class="donation-subtitle">
+        Your donation can make a difference in a child's life. Support education, healthcare, and basic needs for children in need.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Layout Grid -->
+  <div class="donations-main-layout">
+    <!-- Children Grid -->
+    <section class="children-section">
+      <div class="children-grid" id="children-grid">
+        <!-- Children will be loaded here dynamically -->
+        <div class="loading-state" id="loading-state">
+          <div class="loader-spinner"></div>
+          <p>Loading children profiles...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Sidebar -->
+    <aside class="impact-sidebar">
+      <div class="impact-card">
+        <h3>Our Impact: Real-Time Donations</h3>
+        <div class="impact-feed" id="impact-feed">
+          <div class="impact-item">
+            <div class="impact-avatar">SM</div>
+            <div class="impact-text">
+              <span class="impact-name">Sarah M.</span> just donated 
+              <span class="impact-amount">₹500</span> to help 
+              <span class="impact-child">Ben</span>! 
+              <span class="impact-time">1 minute ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Donation Modal -->
+  <div class="donation-modal hidden" id="donation-modal">
+    <div class="donation-modal-content">
+      <div class="modal-header">
+        <h2 id="modal-child-name">Donate to Help</h2>
+        <button type="button" class="close-btn" id="close-donation-modal" aria-label="Close">×</button>
+      </div>
+      <form class="donation-form" id="donation-form">
+        <input type="hidden" id="donation-child-id" name="child_id" />
+        <input type="hidden" id="donation-child-name" name="child_name" />
+        
+        <div class="child-info-preview">
+          <img id="modal-child-image" src="" alt="Child" class="preview-image" />
+          <div class="preview-details">
+            <h3 id="modal-child-full-name"></h3>
+            <p id="modal-child-details"></p>
+            <div class="progress-container">
+              <div class="progress-bar">
+                <div class="progress-fill" id="modal-progress-fill"></div>
+              </div>
+              <div class="progress-text">
+                <span id="modal-amount-donated">₹0</span> / 
+                <span id="modal-donation-goal">₹0</span> raised
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="section-title">Donor Information / நன்கொடை அளிப்பவர் தகவல்</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donor_name">Full Name / முழு பெயர் <span class="required">*</span></label>
+              <input type="text" id="donor_name" name="donor_name" required placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label for="donor_email">Email / மின்னஞ்சல்</label>
+              <input type="email" id="donor_email" name="donor_email" placeholder="your.email@example.com" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="donor_phone">Phone Number / தொலைபேசி எண்</label>
+              <input type="tel" id="donor_phone" name="donor_phone" placeholder="Enter your phone number" maxlength="10" />
+            </div>
+            <div class="form-group">
+              <label for="donation_amount">Donation Amount (₹) / நன்கொடை தொகை <span class="required">*</span></label>
+              <input type="number" id="donation_amount" name="donation_amount" required min="1" step="1" placeholder="Enter amount" />
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="donor_message">Message of Encouragement (Optional) / ஊக்கமளிக்கும் செய்தி</label>
+            <textarea id="donor_message" name="donor_message" rows="3" placeholder="Write a message of support..."></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="donation_type">Donation Type / நன்கொடை வகை</label>
+            <select id="donation_type" name="donation_type">
+              <option value="one-time">One-Time Donation / ஒரு முறை நன்கொடை</option>
+              <option value="monthly">Monthly Donation / மாதாந்திர நன்கொடை</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="section-title">Payment Information / கட்டண தகவல்</h3>
+          <div class="info-box">
+            <p><strong>Note:</strong> This is a demo payment system. No actual payment will be processed.</p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submit-donation">Proceed to Payment / கட்டணத்திற்கு செல்ல</button>
+          <button type="button" class="btn-secondary" id="cancel-donation">Cancel / ரத்துசெய்</button>
+        </div>
+
+        <div class="submit-status hidden" id="donation-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Thank You Modal -->
+  <div class="thank-you-modal hidden" id="thank-you-modal">
+    <div class="thank-you-content">
+      <div class="thank-you-icon">✓</div>
+      <h2>Thank You for Your Donation!</h2>
+      <p class="thank-you-message" id="thank-you-message"></p>
+      <div class="thank-you-details" id="thank-you-details"></div>
+      <button type="button" class="btn-primary" id="close-thank-you">Close / மூடு</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Child Donation JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+  const childrenGrid = document.getElementById('children-grid');
+  const loadingState = document.getElementById('loading-state');
+  const donationModal = document.getElementById('donation-modal');
+  const thankYouModal = document.getElementById('thank-you-modal');
+  const donationForm = document.getElementById('donation-form');
+  
+  // Load children and recent donations on page load
+  loadChildren();
+  loadRecentDonations();
+  
+  // Load recent donations for impact feed
+  async function loadRecentDonations() {
+    try {
+      const response = await fetch('/api/children/recent-donations');
+      const data = await response.json();
+      
+      if (data.donations && data.donations.length > 0) {
+        updateImpactFeed(data.donations);
+      }
+    } catch (error) {
+      console.error('Error loading recent donations:', error);
+    }
+  }
+  
+  // Update impact feed
+  function updateImpactFeed(donations) {
+    const feed = document.getElementById('impact-feed');
+    feed.innerHTML = '';
+    
+    donations.slice(0, 5).forEach(donation => {
+      const initials = donation.donor_name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+      const item = document.createElement('div');
+      item.className = 'impact-item';
+      item.innerHTML = `
+        <div class="impact-avatar">${initials}</div>
+        <div class="impact-text">
+          <span class="impact-name">${donation.donor_name}</span> just donated 
+          <span class="impact-amount">₹${donation.donation_amount.toLocaleString()}</span> to help 
+          <span class="impact-child">${donation.child_name}</span>! 
+          <span class="impact-time">${donation.time_ago}</span>
+        </div>
+      `;
+      feed.appendChild(item);
+    });
+  }
+  
+  // Load children from API
+  async function loadChildren() {
+    try {
+      loadingState.style.display = 'flex';
+      const response = await fetch('/api/children/list');
+      const data = await response.json();
+      
+      if (data.children && data.children.length > 0) {
+        displayChildren(data.children);
+      } else {
+        childrenGrid.innerHTML = '<div class="empty-state"><p>No children available at the moment.</p></div>';
+      }
+    } catch (error) {
+      console.error('Error loading children:', error);
+      childrenGrid.innerHTML = '<div class="error-state"><p>Error loading children. Please try again.</p></div>';
+    } finally {
+      loadingState.style.display = 'none';
+    }
+  }
+  
+  // Display children in grid
+  function displayChildren(children) {
+    const grid = document.createElement('div');
+    grid.className = 'children-grid';
+    
+    children.forEach(child => {
+      const progress = (child.amount_donated / child.donation_goal) * 100;
+      const progressPercent = Math.min(progress, 100);
+      
+      const card = document.createElement('article');
+      card.className = 'child-card';
+      card.innerHTML = `
+        <div class="child-image-container">
+          <img src="${child.child_image_url || 'https://via.placeholder.com/400x400/E0E0E0/666666?text=Child'}" 
+               alt="${child.child_name}" 
+               class="child-image"
+               onerror="this.src='https://via.placeholder.com/400x400/E0E0E0/666666?text=Child'" />
+        </div>
+        <div class="child-card-content">
+          <h3 class="child-name">${child.child_name}</h3>
+          <p class="child-details">Age: ${child.child_age} | ${child.child_location}</p>
+          <div class="donation-goal">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${progressPercent}%"></div>
+            </div>
+            <p class="goal-text">Goal: ₹${child.donation_goal.toLocaleString()} for ${child.donation_purpose || 'support'}</p>
+          </div>
+          <button type="button" class="sponsor-btn" data-child-id="${child.child_id}">Donate Now / நன்கொடை அளி</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    
+    childrenGrid.innerHTML = '';
+    childrenGrid.appendChild(grid);
+    
+    // Add click handlers
+    document.querySelectorAll('.sponsor-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const childId = this.getAttribute('data-child-id');
+        openDonationModal(children.find(c => c.child_id === childId));
+      });
+    });
+  }
+  
+  // Open donation modal
+  function openDonationModal(child) {
+    document.getElementById('donation-child-id').value = child.child_id;
+    document.getElementById('donation-child-name').value = child.child_name;
+    document.getElementById('modal-child-name').textContent = `Donate to ${child.child_name}`;
+    document.getElementById('modal-child-full-name').textContent = child.child_name;
+    document.getElementById('modal-child-details').textContent = `Age: ${child.child_age} | ${child.child_location}`;
+    const imgUrl = child.child_image_url || 'https://via.placeholder.com/400x400/E0E0E0/666666?text=Child';
+    document.getElementById('modal-child-image').src = imgUrl;
+    document.getElementById('modal-child-image').onerror = function() {
+      this.src = 'https://via.placeholder.com/400x400/E0E0E0/666666?text=Child';
+    };
+    
+    const progress = (child.amount_donated / child.donation_goal) * 100;
+    document.getElementById('modal-progress-fill').style.width = `${Math.min(progress, 100)}%`;
+    document.getElementById('modal-amount-donated').textContent = `₹${child.amount_donated.toLocaleString()}`;
+    document.getElementById('modal-donation-goal').textContent = `₹${child.donation_goal.toLocaleString()}`;
+    
+    donationModal.classList.remove('hidden');
+  }
+  
+  // Close donation modal
+  document.getElementById('close-donation-modal').addEventListener('click', function() {
+    donationModal.classList.add('hidden');
+    donationForm.reset();
+  });
+  
+  document.getElementById('cancel-donation').addEventListener('click', function() {
+    donationModal.classList.add('hidden');
+    donationForm.reset();
+  });
+  
+  // Submit donation form
+  donationForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(donationForm);
+    const donationData = {
+      child_id: formData.get('child_id'),
+      child_name: formData.get('child_name'),
+      donor_name: formData.get('donor_name'),
+      donor_email: formData.get('donor_email'),
+      donor_phone: formData.get('donor_phone'),
+      donation_amount: parseFloat(formData.get('donation_amount')),
+      donor_message: formData.get('donor_message'),
+      donation_type: formData.get('donation_type')
+    };
+    
+    const submitBtn = document.getElementById('submit-donation');
+    const statusDiv = document.getElementById('donation-status');
+    
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Processing...';
+    statusDiv.classList.add('hidden');
+    
+    try {
+      const response = await fetch('/api/children/donate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(donationData)
+      });
+      
+      const result = await response.json();
+      
+      if (response.ok) {
+        donationModal.classList.add('hidden');
+        showThankYou(result);
+        donationForm.reset();
+        loadChildren(); // Refresh children list
+        loadRecentDonations(); // Refresh impact feed
+      } else {
+        statusDiv.textContent = result.detail || 'Error processing donation';
+        statusDiv.className = 'submit-status error-message';
+        statusDiv.classList.remove('hidden');
+      }
+    } catch (error) {
+      statusDiv.textContent = 'Error processing donation. Please try again.';
+      statusDiv.className = 'submit-status error-message';
+      statusDiv.classList.remove('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Proceed to Payment / கட்டணத்திற்கு செல்ல';
+    }
+  });
+  
+  // Show thank you modal
+  function showThankYou(result) {
+    document.getElementById('thank-you-message').textContent = 
+      `Thank you ${result.donor_name}! Your donation of ₹${result.donation_amount.toLocaleString()} has been received.`;
+    
+    const details = document.getElementById('thank-you-details');
+    details.innerHTML = `
+      <div class="thank-you-info">
+        <p><strong>Payment ID:</strong> ${result.payment_id}</p>
+        <p><strong>Child:</strong> ${result.child_name}</p>
+        <p><strong>Amount:</strong> ₹${result.donation_amount.toLocaleString()}</p>
+        <p><strong>Date:</strong> ${new Date(result.donation_date).toLocaleString()}</p>
+      </div>
+    `;
+    
+    thankYouModal.classList.remove('hidden');
+  }
+  
+  // Close thank you modal
+  document.getElementById('close-thank-you').addEventListener('click', function() {
+    thankYouModal.classList.add('hidden');
+  });
+});
+</script>
+{% endblock %}
+

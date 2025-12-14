@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}Food Safety Issues - Admin - e-Sevai{% endblock %}
+{% block content %}
+<div class="food-safety-admin-page">
+  <!-- Header -->
+  <section class="admin-header">
+    <h1>Food Safety Issues - Admin Panel</h1>
+    <p>Review and manage food safety issue reports</p>
+  </section>
+
+  <!-- Filters -->
+  <div class="admin-filters">
+    <select id="status-filter" class="filter-select">
+      <option value="">All Status</option>
+      <option value="pending">Pending</option>
+      <option value="reviewed">Reviewed</option>
+      <option value="resolved">Resolved</option>
+      <option value="rejected">Rejected</option>
+    </select>
+    <button class="btn-primary" onclick="loadIssues()">Refresh</button>
+  </div>
+
+  <!-- Issues List -->
+  <div class="issues-container" id="issues-container">
+    <div class="loading-state">
+      <div class="loader-spinner"></div>
+      <p>Loading issues...</p>
+    </div>
+  </div>
+</div>
+
+<!-- Issue Detail Modal -->
+<div class="issue-modal hidden" id="issue-modal">
+  <div class="issue-modal-content">
+    <div class="modal-header">
+      <h2 id="modal-issue-id">Issue Details</h2>
+      <button type="button" class="close-btn" onclick="closeIssueModal()">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let currentIssues = [];
+
+async function loadIssues() {
+  const statusFilter = document.getElementById('status-filter').value;
+  const container = document.getElementById('issues-container');
+  
+  container.innerHTML = '<div class="loading-state"><div class="loader-spinner"></div><p>Loading issues...</p></div>';
+  
+  try {
+    const url = statusFilter ? `/api/food-safety/list?status=${statusFilter}` : '/api/food-safety/list';
+    const response = await fetch(url);
+    const data = await response.json();
+    
+    currentIssues = data.issues || [];
+    renderIssues(currentIssues);
+  } catch (error) {
+    container.innerHTML = `<div class="error-state">Error loading issues: ${error.message}</div>`;
+  }
+}
+
+function renderIssues(issues) {
+  const container = document.getElementById('issues-container');
+  
+  if (issues.length === 0) {
+    container.innerHTML = '<div class="empty-state">No issues found</div>';
+    return;
+  }
+  
+  container.innerHTML = issues.map(issue => `
+    <div class="issue-card" onclick="viewIssue('${issue.issue_id}')">
+      <div class="issue-header">
+        <h3>${issue.issue_area}</h3>
+        <span class="status-badge status-${issue.status}">${issue.status}</span>
+      </div>
+      <div class="issue-info">
+        <p><strong>Reported by:</strong> ${issue.user_name} (${issue.user_email})</p>
+        <p><strong>Location:</strong> ${issue.location || 'Not specified'}</p>
+        <p><strong>Images:</strong> ${issue.image_count} image(s)</p>
+        <p><strong>Submitted:</strong> ${new Date(issue.created_at).toLocaleString()}</p>
+      </div>
+      ${issue.issue_description ? `<p class="issue-description">${issue.issue_description.substring(0, 150)}${issue.issue_description.length > 150 ? '...' : ''}</p>` : ''}
+    </div>
+  `).join('');
+}
+
+async function viewIssue(issueId) {
+  const issue = currentIssues.find(i => i.issue_id === issueId);
+  if (!issue) return;
+  
+  const modal = document.getElementById('issue-modal');
+  const modalBody = document.getElementById('modal-body');
+  const modalTitle = document.getElementById('modal-issue-id');
+  
+  modalTitle.textContent = `Issue: ${issue.issue_id}`;
+  
+  // Build images HTML
+  let imagesHtml = '';
+  if (issue.image_ids && issue.image_ids.length > 0) {
+    imagesHtml = '<div class="issue-images-grid">' +
+      issue.image_ids.map(imgId => 
+        `<img src="/api/food-safety/image/${imgId}" alt="Issue image" class="issue-image" />`
+      ).join('') +
+      '</div>';
+  }
+  
+  modalBody.innerHTML = `
+    <div class="issue-detail">
+      <div class="detail-section">
+        <h3>User Information</h3>
+        <p><strong>Name:</strong> ${issue.user_name}</p>
+        <p><strong>Email:</strong> ${issue.user_email}</p>
+        <p><strong>Phone:</strong> ${issue.user_phone || 'Not provided'}</p>
+      </div>
+      
+      <div class="detail-section">
+        <h3>Issue Details</h3>
+        <p><strong>Issue Area:</strong> ${issue.issue_area}</p>
+        <p><strong>Location:</strong> ${issue.location || 'Not specified'}</p>
+        <p><strong>Description:</strong></p>
+        <p>${issue.issue_description || 'No description provided'}</p>
+      </div>
+      
+      ${imagesHtml}
+      
+      <div class="detail-section">
+        <h3>Status & Response</h3>
+        <p><strong>Current Status:</strong> <span class="status-badge status-${issue.status}">${issue.status}</span></p>
+        ${issue.admin_notes ? `<p><strong>Admin Notes:</strong> ${issue.admin_notes}</p>` : ''}
+        ${issue.admin_response ? `<p><strong>Admin Response:</strong> ${issue.admin_response}</p>` : ''}
+      </div>
+      
+      <div class="admin-actions">
+        <h3>Update Status</h3>
+        <select id="update-status" class="form-control">
+          <option value="pending" ${issue.status === 'pending' ? 'selected' : ''}>Pending</option>
+          <option value="reviewed" ${issue.status === 'reviewed' ? 'selected' : ''}>Reviewed</option>
+          <option value="resolved" ${issue.status === 'resolved' ? 'selected' : ''}>Resolved</option>
+          <option value="rejected" ${issue.status === 'rejected' ? 'selected' : ''}>Rejected</option>
+        </select>
+        <textarea id="admin-response" class="form-control" rows="4" placeholder="Admin response message (will be sent via email)"></textarea>
+        <button class="btn-primary" onclick="updateIssueStatus('${issue.issue_id}')">Update Status</button>
+      </div>
+    </div>
+  `;
+  
+  modal.classList.remove('hidden');
+}
+
+function closeIssueModal() {
+  document.getElementById('issue-modal').classList.add('hidden');
+}
+
+async function updateIssueStatus(issueId) {
+  const status = document.getElementById('update-status').value;
+  const response = document.getElementById('admin-response').value;
+  
+  try {
+    const formData = new FormData();
+    formData.append('issue_id', issueId);
+    formData.append('status', status);
+    if (response) {
+      formData.append('admin_response', response);
+    }
+    
+    const result = await fetch('/api/food-safety/update-status', {
+      method: 'POST',
+      body: formData
+    });
+    
+    const data = await result.json();
+    
+    if (data.success) {
+      alert('Status updated successfully!');
+      closeIssueModal();
+      loadIssues();
+    } else {
+      alert('Error updating status: ' + (data.message || 'Unknown error'));
+    }
+  } catch (error) {
+    alert('Error updating status: ' + error.message);
+  }
+}
+
+// Load issues on page load
+document.addEventListener('DOMContentLoaded', function() {
+  loadIssues();
+  document.getElementById('status-filter').addEventListener('change', loadIssues);
+});
+</script>
+{% endblock %}
+

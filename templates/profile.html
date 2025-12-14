@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}e-Sevai User Profile{% endblock %}
+{% block content %}
+<div class="profile-page" data-profile-page>
+  <div class="profile-loading" data-profile-empty>
+    <div>
+      <p>No user data found. Please complete the registration form first.</p>
+      <a class="btn-primary" href="/">Go to Home</a>
+    </div>
+  </div>
+
+  <div class="profile-container hidden" data-profile-container>
+    <div class="profile-header">
+      <span class="pill">Official Profile</span>
+      <h1>User Identity Card</h1>
+      <p class="subtitle">Government of Tamil Nadu / தமிழ்நாடு அரசு</p>
+    </div>
+
+    <!-- ID Card Design matches physical government ID style -->
+    <div class="id-card-container">
+      <div class="id-card">
+        <div class="id-card-header">
+          <!-- Decimal Pattern Overlay -->
+          <div class="id-card-pattern"></div>
+
+          <div class="id-card-logo">
+            <div class="logo-circle">TN</div>
+            <div>
+              <h2>Tamil Nadu e-Sevai</h2>
+              <p>Department of e-Governance</p>
+            </div>
+          </div>
+          <div class="id-card-status">
+            <span class="status-badge-id" data-profile-badge>Pending</span>
+          </div>
+        </div>
+
+        <div class="id-card-body">
+          <div class="id-card-left">
+            <div class="id-field">
+              <span class="id-label">User Name</span>
+              <span class="id-value name-value" data-profile-field="full_name">--</span>
+            </div>
+            <div class="id-field">
+              <span class="id-label">Login ID</span>
+              <span class="id-value" data-profile-field="login_id">--</span>
+            </div>
+            <div class="id-field">
+              <span class="id-label">Role</span>
+              <span class="id-value">Citizen / குடிமகன்</span>
+            </div>
+          </div>
+          <div class="id-card-right">
+            <div class="id-field">
+              <span class="id-label">District</span>
+              <span class="id-value" data-profile-field="district">--</span>
+            </div>
+            <div class="id-field">
+              <span class="id-label">Mobile / Email</span>
+              <span class="id-value" data-profile-field="mobile_number">--</span>
+              <div class="email-value" data-profile-field="email">--</div>
+            </div>
+            <div class="id-field">
+              <span class="id-label">Issued On</span>
+              <span class="id-value" data-profile-field="created_at">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="id-card-footer">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div class="qr-box">QR</div>
+            <div class="qr-text">Scan to verify<br>authenticity</div>
+          </div>
+          <div class="footer-auth">
+            <p>Govt. of Tamil Nadu</p>
+            <span>Issuing Authority</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-actions"
+      style="margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+      <a class="primary" href="/">Return Home</a>
+      <a class="nav-btn ghost" href="/certificates">View Certificates</a>
+      <button type="button" class="nav-btn ghost" style="color: var(--danger); border-color: var(--danger);"
+        data-profile-clear>Sign Out & Clear Data</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

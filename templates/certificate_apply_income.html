@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% block title %}Apply for Income Certificate - e-Sevai{% endblock %}
+{% block content %}
+<div class="certificate-apply-page">
+  <div class="apply-hero">
+    <h1>Apply for Income Certificate / வருமானச் சான்றிதழ்</h1>
+    <p class="apply-subtitle">Fill in your details and upload required documents</p>
+  </div>
+
+  <form class="certificate-form" id="certificate-form" enctype="multipart/form-data">
+    <input type="hidden" name="certificate_type" value="income" />
+    <input type="hidden" name="login_id" id="login-id-input" />
+
+    <div class="form-section">
+      <h2 class="section-title">Personal Information / தனிப்பட்ட தகவல்</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="applicant_name">Full Name / முழு பெயர் <span class="required">*</span></label>
+          <input type="text" id="applicant_name" name="applicant_name" required placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label for="father_name">Father's Name / தந்தையின் பெயர் <span class="required">*</span></label>
+          <input type="text" id="father_name" name="father_name" required placeholder="Enter father's name" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date_of_birth">Date of Birth / பிறந்த தேதி</label>
+          <input type="text" id="date_of_birth" name="date_of_birth" placeholder="DD-MM-YYYY (e.g., 15-01-1990)" maxlength="10" />
+          <p class="file-hint">Format: DD-MM-YYYY (Optional)</p>
+        </div>
+        <div class="form-group">
+          <label for="income_amount">Annual Income Amount / வருடாந்திர வருமானம் (₹) <span class="required">*</span></label>
+          <input type="number" id="income_amount" name="income_amount" required min="0" step="0.01" placeholder="Enter annual income amount" />
+          <p class="file-hint">Enter your total annual family income in rupees</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2 class="section-title">Documents / ஆவணங்கள்</h2>
+      
+      <div class="form-group">
+        <label for="aadhar_file">Upload Aadhaar Card / ஆதார் அட்டை பதிவேற்றவும் <span class="required">*</span></label>
+        <input type="file" id="aadhar_file" name="aadhar_file" accept=".jpg,.jpeg,.png" required />
+        <p class="file-hint">Accepted formats: JPG, JPEG, PNG (Max 5MB)</p>
+      </div>
+
+      <div class="form-group">
+        <label for="salary_slip_file">Upload Salary Slip / சம்பள பட்டியல் பதிவேற்றவும் <span class="required">*</span></label>
+        <input type="file" id="salary_slip_file" name="salary_slip_file" accept=".pdf,.jpg,.jpeg,.png" required />
+        <p class="file-hint">Accepted formats: PDF, JPG, JPEG, PNG (Max 5MB)</p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" id="submit-btn">Submit Application / விண்ணப்பத்தை சமர்ப்பிக்க</button>
+      <a href="/certificates" class="btn-secondary">Cancel / ரத்துசெய்</a>
+    </div>
+
+    <div class="submit-status hidden" id="submit-status"></div>
+  </form>
+</div>
+
+<script>
+// Storage helper (matches app.js storage utility)
+const getStoredLoginId = function() {
+  try {
+    // Check both 'loginId' (from app.js) and 'login_id' (legacy) in both storages
+    return sessionStorage.getItem('loginId') || 
+           localStorage.getItem('loginId') || 
+           sessionStorage.getItem('login_id') || 
+           localStorage.getItem('login_id');
+  } catch {
+    return null;
+  }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Set login_id from storage if available
+  const loginId = getStoredLoginId();
+  const loginIdInput = document.getElementById('login-id-input');
+  if (loginId && loginIdInput) {
+    loginIdInput.value = loginId.trim();
+    console.log('✓ Login ID loaded from storage:', loginId);
+  } else {
+    console.warn('⚠ Login ID not found in storage');
+  }
+});
+
+// Form submission handler
+const certificateForm = document.getElementById('certificate-form');
+if (certificateForm) {
+  certificateForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // Get login_id from storage (check both keys)
+    let loginId = getStoredLoginId();
+    
+    // Clean and validate login_id
+    if (loginId) {
+      loginId = loginId.trim();
+    }
+    
+    // Check if login_id is empty or invalid
+    if (!loginId || loginId === '' || loginId === 'null' || loginId === 'undefined') {
+      // Show alert and redirect to login
+      const confirmMsg = 'Please login first to submit the application.\nவிண்ணப்பத்தை சமர்ப்பிக்க முதலில் உள்நுழையவும்.';
+      alert(confirmMsg);
+      window.location.href = '/profile';
+      return false;
+    }
+    
+    // Ensure login_id is set in the form
+    const loginIdInput = document.getElementById('login-id-input');
+    if (loginIdInput) {
+      loginIdInput.value = loginId;
+    }
+    
+    const submitBtn = document.getElementById('submit-btn');
+    const statusDiv = document.getElementById('submit-status');
+    const form = e.target;
+    
+    // Disable submit button to prevent double submission
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting... / சமர்ப்பிக்கிறது...';
+    }
+    
+    // Show status message
+    if (statusDiv) {
+      statusDiv.classList.remove('hidden');
+      statusDiv.innerHTML = '<p class="info">Processing your application... / உங்கள் விண்ணப்பத்தை செயலாக்குகிறது...</p>';
+    }
+    
+    // Create FormData
+    const formData = new FormData(form);
+    
+    // Ensure login_id is in FormData (override with fresh value from storage)
+    formData.set('login_id', loginId);
+    
+    // Debug: Log form data (without files)
+    console.log('Submitting form with login_id:', loginId);
+    console.log('Form fields:', {
+      applicant_name: formData.get('applicant_name'),
+      father_name: formData.get('father_name'),
+      income_amount: formData.get('income_amount'),
+      login_id: formData.get('login_id'),
+      certificate_type: formData.get('certificate_type')
+    });
+    
+    try {
+      const response = await fetch('/api/certificate/apply/income', {
+        method: 'POST',
+        body: formData
+      });
+      
+      console.log('Response status:', response.status);
+      
+      let data;
+      try {
+        data = await response.json();
+      } catch (jsonError) {
+        // If response is not JSON, create error object
+        const text = await response.text();
+        data = { detail: text || 'Unknown error occurred' };
+      }
+      
+      if (response.ok) {
+        // Success - show message and redirect
+        if (statusDiv) {
+          statusDiv.innerHTML = `<p class="success">${data.message}</p><p><strong>Application ID:</strong> ${data.application_id}</p><p>Redirecting to dashboard...</p>`;
+        }
+        setTimeout(() => {
+          window.location.href = '/certificate/dashboard';
+        }, 3000);
+      } else {
+        // Handle error response
+        const errorMsg = data.detail || data.message || 'Error submitting application';
+        
+        // Show alert for login errors
+        //if (response.status === 401 || errorMsg.toLowerCase().includes('login') || errorMsg.toLowerCase().includes('user not found') || errorMsg.toLowerCase().includes('please login')) {
+        //  alert('Please login first to submit the application.\nவிண்ணப்பத்தை சமர்ப்பிக்க முதலில் உள்நுழையவும்.');
+        //  window.location.href = '/profile';
+        //  return false;
+      //  }
+        
+        // Show error in status div or alert
+        if (statusDiv) {
+          statusDiv.innerHTML = `<p class="error">${errorMsg}</p>`;
+        } else {
+          alert(errorMsg);
+        }
+        
+        // Re-enable submit button
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Application / விண்ணப்பத்தை சமர்ப்பிக்க';
+        }
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      const errorMsg = `Network error: ${error.message}\nPlease check your internet connection and try again.`;
+      
+      if (statusDiv) {
+        statusDiv.innerHTML = `<p class="error">${errorMsg}</p>`;
+      } else {
+        alert(errorMsg);
+      }
+      
+      // Re-enable submit button
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application / விண்ணப்பத்தை சமர்ப்பிக்க';
+      }
+    }
+    
+    return false;
+  });
+}
+</script>
+{% endblock %}
+

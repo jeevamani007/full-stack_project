@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+{% block title %}Apply for Legal Heir Certificate - e-Sevai{% endblock %}
+{% block content %}
+<div class="certificate-apply-page">
+  <div class="apply-hero">
+    <h1>Apply for Legal Heir Certificate / சட்டப்பூர்வ வாரிசு சான்றிதழ் விண்ணப்பம்</h1>
+    <p class="apply-subtitle">Fill in the details of the deceased person and family members. Our verification team will review it manually.</p>
+  </div>
+
+  <form class="certificate-form" id="legal-heir-certificate-form" enctype="multipart/form-data">
+    <input type="hidden" name="login_id" id="login-id-input" />
+    <input type="hidden" name="certificate_type" value="legal-heir" />
+
+    <!-- Section 1: Deceased Person (Sethavanga) Details -->
+    <div class="form-section">
+      <h2 class="section-title">1️⃣ Deceased Person (Sethavanga) Details / இறந்தவர் (சேதவங்க) விவரங்கள்</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="deceased_full_name">Full Name / முழு பெயர் <span class="required">*</span></label>
+          <input type="text" id="deceased_full_name" name="deceased_full_name" required placeholder="Enter deceased person's full name" />
+        </div>
+        <div class="form-group">
+          <label for="deceased_age">Age / வயது <span class="required">*</span></label>
+          <input type="text" id="deceased_age" name="deceased_age" required placeholder="Enter age" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="deceased_date_of_death">Date of Death / இறப்பு தேதி <span class="required">*</span></label>
+          <input type="date" id="deceased_date_of_death" name="deceased_date_of_death" required />
+        </div>
+        <div class="form-group">
+          <label for="deceased_place_of_death">Place of Death / இறப்பு இடம் <span class="required">*</span></label>
+          <input type="text" id="deceased_place_of_death" name="deceased_place_of_death" required placeholder="Enter place of death" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="death_certificate_file">Upload Death Certificate (PDF/JPG) / இறப்புச் சான்றிதழை பதிவேற்றவும் <span class="required">*</span></label>
+        <input type="file" id="death_certificate_file" name="death_certificate_file" accept=".pdf,.jpg,.jpeg,.png" required />
+        <p class="file-hint">Accepted formats: PDF, JPG, JPEG, PNG (Max 5MB)</p>
+      </div>
+    </div>
+
+    <!-- Section 2: Applicant (Apply Panra Person) Details -->
+    <div class="form-section">
+      <h2 class="section-title">2️⃣ Applicant (Apply Panra Person) Details / விண்ணப்பிப்பவர் விவரங்கள்</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="applicant_full_name">Applicant Full Name / விண்ணப்பிப்பவர் முழு பெயர் <span class="required">*</span></label>
+          <input type="text" id="applicant_full_name" name="applicant_full_name" required placeholder="Enter applicant's full name" />
+        </div>
+        <div class="form-group">
+          <label for="applicant_relationship">Relationship to Deceased / இறந்தவருக்கு உறவு <span class="required">*</span></label>
+          <select id="applicant_relationship" name="applicant_relationship" required>
+            <option value="">Select Relationship</option>
+            <option value="Wife">Wife / மனைவி</option>
+            <option value="Husband">Husband / கணவன்</option>
+            <option value="Son">Son / மகன்</option>
+            <option value="Daughter">Daughter / மகள்</option>
+            <option value="Father">Father / தந்தை</option>
+            <option value="Mother">Mother / தாய்</option>
+            <option value="Brother">Brother / சகோதரன்</option>
+            <option value="Sister">Sister / சகோதரி</option>
+            <option value="Other">Other / பிற</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="applicant_age">Age / வயது <span class="required">*</span></label>
+          <input type="text" id="applicant_age" name="applicant_age" required placeholder="Enter age" />
+        </div>
+        <div class="form-group">
+          <label for="applicant_mobile_number">Mobile Number / மொபைல் எண் <span class="required">*</span></label>
+          <input type="tel" id="applicant_mobile_number" name="applicant_mobile_number" required placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" maxlength="10" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="applicant_address">Address / முகவரி <span class="required">*</span></label>
+        <textarea id="applicant_address" name="applicant_address" rows="3" required placeholder="Enter complete address"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="applicant_aadhar_number">Aadhaar Number / ஆதார் எண் <span class="required">*</span></label>
+          <input type="text" id="applicant_aadhar_number" name="applicant_aadhar_number" required placeholder="Enter 12-digit Aadhaar number" pattern="[0-9]{12}" maxlength="12" />
+        </div>
+        <div class="form-group">
+          <label for="applicant_aadhar_file">Upload Aadhaar Image / ஆதார் படத்தை பதிவேற்றவும் <span class="required">*</span></label>
+          <input type="file" id="applicant_aadhar_file" name="applicant_aadhar_file" accept=".pdf,.jpg,.jpeg,.png" required />
+          <p class="file-hint">Accepted formats: PDF, JPG, JPEG, PNG (Max 5MB)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Family Members List -->
+    <div class="form-section">
+      <h2 class="section-title">3️⃣ Family Members List / குடும்ப உறுப்பினர்கள் பட்டியல்</h2>
+      <p class="section-description">Add all family members who are legal heirs. Click "Add Row" to add more members.</p>
+      
+      <div id="family-members-container">
+        <!-- Family member rows will be added here dynamically -->
+      </div>
+      
+      <button type="button" class="btn-secondary" id="add-family-member-btn" style="margin-top: 15px;">
+        + Add Row / வரிசையைச் சேர்
+      </button>
+    </div>
+
+    <!-- Section 4: Upload Section -->
+    <div class="form-section">
+      <h2 class="section-title">4️⃣ Upload Section / பதிவேற்றப் பிரிவு</h2>
+      
+      <div class="form-group">
+        <label for="aadhar_upload">Upload Aadhaar / ஆதாரை பதிவேற்றவும் <span class="required">*</span></label>
+        <input type="file" id="aadhar_upload" name="aadhar_upload" accept=".pdf,.jpg,.jpeg,.png" required />
+        <p class="file-hint">Accepted formats: PDF, JPG, JPEG, PNG (Max 5MB)</p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" id="submit-btn">Submit Application / விண்ணப்பத்தை சமர்ப்பிக்க</button>
+      <a href="/certificates" class="btn-secondary">Cancel / ரத்துசெய்</a>
+    </div>
+
+    <div class="submit-status hidden" id="submit-status"></div>
+  </form>
+</div>
+
+<script>
+const getStoredLoginId = () => {
+  try {
+    return sessionStorage.getItem('loginId') ||
+           localStorage.getItem('loginId') ||
+           sessionStorage.getItem('login_id') ||
+           localStorage.getItem('login_id');
+  } catch {
+    return null;
+  }
+};
+
+// Family Members Management
+let familyMemberCount = 0;
+
+function createFamilyMemberRow() {
+  familyMemberCount++;
+  const rowId = `family-member-${familyMemberCount}`;
+  
+  const row = document.createElement('div');
+  row.className = 'family-member-row';
+  row.id = rowId;
+  row.innerHTML = `
+    <div class="form-section" style="border: 1px solid #ddd; padding: 20px; margin-bottom: 15px; border-radius: 8px; background: #f9f9f9;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h3 style="margin: 0; font-size: 16px;">Family Member ${familyMemberCount} / குடும்ப உறுப்பினர் ${familyMemberCount}</h3>
+        <button type="button" class="btn-remove" onclick="removeFamilyMemberRow('${rowId}')" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Remove / நீக்கு</button>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>Family Member Name / குடும்ப உறுப்பினர் பெயர் <span class="required">*</span></label>
+          <input type="text" class="fm-name" required placeholder="Enter family member name" />
+        </div>
+        <div class="form-group">
+          <label>Relationship / உறவு <span class="required">*</span></label>
+          <select class="fm-relationship" required>
+            <option value="">Select Relationship</option>
+            <option value="Wife">Wife / மனைவி</option>
+            <option value="Husband">Husband / கணவன்</option>
+            <option value="Son">Son / மகன்</option>
+            <option value="Daughter">Daughter / மகள்</option>
+            <option value="Father">Father / தந்தை</option>
+            <option value="Mother">Mother / தாய்</option>
+            <option value="Brother">Brother / சகோதரன்</option>
+            <option value="Sister">Sister / சகோதரி</option>
+            <option value="Other">Other / பிற</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age / வயது <span class="required">*</span></label>
+          <input type="text" class="fm-age" required placeholder="Enter age" />
+        </div>
+        <div class="form-group">
+          <label>Aadhaar Number / ஆதார் எண் <span class="required">*</span></label>
+          <input type="text" class="fm-aadhar" required placeholder="Enter 12-digit Aadhaar" pattern="[0-9]{12}" maxlength="12" />
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Upload ID Proof (optional) / அடையாள சான்று பதிவேற்றவும் (விருப்பத்தேர்வு)</label>
+        <input type="file" class="fm-id-proof" accept=".pdf,.jpg,.jpeg,.png" />
+        <p class="file-hint">Accepted formats: PDF, JPG, JPEG, PNG (Max 5MB)</p>
+      </div>
+    </div>
+  `;
+  
+  return row;
+}
+
+function addFamilyMemberRow() {
+  const container = document.getElementById('family-members-container');
+  const row = createFamilyMemberRow();
+  container.appendChild(row);
+}
+
+function removeFamilyMemberRow(rowId) {
+  const row = document.getElementById(rowId);
+  if (row) {
+    row.remove();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const loginId = getStoredLoginId();
+  const loginIdInput = document.getElementById('login-id-input');
+  if (loginId && loginIdInput) {
+    loginIdInput.value = loginId.trim();
+  }
+  
+  // Add first family member row by default
+  addFamilyMemberRow();
+  
+  // Add row button
+  const addBtn = document.getElementById('add-family-member-btn');
+  if (addBtn) {
+    addBtn.addEventListener('click', addFamilyMemberRow);
+  }
+});
+
+// Make removeFamilyMemberRow available globally
+window.removeFamilyMemberRow = removeFamilyMemberRow;
+
+const legalHeirForm = document.getElementById('legal-heir-certificate-form');
+if (legalHeirForm) {
+  legalHeirForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const loginId = (getStoredLoginId() || '').trim();
+    if (!loginId) {
+      alert('Please login first to apply for certificate. / சான்றிதழுக்கு விண்ணப்பிக்க முதலில் உள்நுழையவும்.');
+      window.location.href = '/#login';
+      return;
+    }
+
+    const loginInput = document.getElementById('login-id-input');
+    if (loginInput) {
+      loginInput.value = loginId;
+    }
+
+    const submitBtn = document.getElementById('submit-btn');
+    const statusDiv = document.getElementById('submit-status');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting... / சமர்ப்பிக்கிறது...';
+    statusDiv.classList.remove('hidden', 'success', 'error');
+    statusDiv.classList.add('info');
+    statusDiv.innerHTML = '<div class="loader-spinner" style="margin:0 auto 10px;"></div><p>Submitting legal heir certificate application...</p>';
+
+    const formData = new FormData(legalHeirForm);
+    formData.set('login_id', loginId);
+
+    // Collect family member data properly - manually collect from dynamic rows
+    const familyMemberRows = document.querySelectorAll('.family-member-row');
+    familyMemberRows.forEach((row, index) => {
+      const nameInput = row.querySelector('.fm-name');
+      const relationshipSelect = row.querySelector('.fm-relationship');
+      const ageInput = row.querySelector('.fm-age');
+      const aadharInput = row.querySelector('.fm-aadhar');
+      
+      const name = nameInput?.value?.trim();
+      const relationship = relationshipSelect?.value?.trim() || '';
+      const age = ageInput?.value?.trim() || '';
+      const aadhar = aadharInput?.value?.trim() || '';
+      
+      // Only add if name is provided (required field)
+      if (name) {
+        formData.append('family_member_name', name);
+        formData.append('family_member_relationship', relationship);
+        formData.append('family_member_age', age);
+        formData.append('family_member_aadhar', aadhar);
+      }
+    });
+
+    try {
+      const response = await fetch('/api/certificate/apply/legal-heir', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        let errorMsg = 'Unable to submit application';
+        if (data.detail) {
+          errorMsg = typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail);
+        } else if (data.message) {
+          errorMsg = typeof data.message === 'string' ? data.message : JSON.stringify(data.message);
+        }
+        throw new Error(errorMsg);
+      }
+
+      statusDiv.classList.remove('info');
+      statusDiv.classList.add('success');
+      statusDiv.innerHTML = `
+        <div class="success-icon">✓</div>
+        <h3>Legal Heir Certificate Application Submitted!</h3>
+        <p><strong>Application ID:</strong> ${data.application_id}</p>
+        <p>Our verification team will review your application within 2 working days. You will receive notification once approved.</p>
+        <p class="redirect-note">Redirecting to dashboard...</p>
+      `;
+
+      setTimeout(() => {
+        window.location.href = '/certificate/dashboard';
+      }, 3500);
+    } catch (error) {
+      statusDiv.classList.remove('info', 'success');
+      statusDiv.classList.add('error');
+      statusDiv.innerHTML = `
+        <div class="error-icon">✗</div>
+        <h3>Submission Failed</h3>
+        <p>${error.message}</p>
+      `;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application / விண்ணப்பத்தை சமர்ப்பிக்க';
+    }
+  });
+}
+</script>
+{% endblock %}

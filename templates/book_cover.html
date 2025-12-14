@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Leadership Library{% endblock %}
+{% block content %}
+<style>
+  .books-hero {
+    padding: 2.5rem;
+    border-radius: 24px;
+    background: radial-gradient(circle at top left, #e8f1ff, #ffffff);
+    box-shadow: 0 30px 80px rgba(15, 23, 42, 0.15);
+    margin-bottom: 2.5rem;
+  }
+  .books-hero h1 {
+    margin-bottom: 0.75rem;
+  }
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .books-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.75rem;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+  .books-card header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .books-card .meta {
+    color: #475467;
+    font-size: 0.9rem;
+  }
+  .books-card .roles,
+  .books-card .awards {
+    font-size: 0.9rem;
+    color: #1f2937;
+    padding-left: 1.25rem;
+    margin: 0;
+  }
+  .books-card .excerpt {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    color: #0f172a;
+  }
+  .books-card footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .books-card .badge {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: #ecfdf3;
+    color: #047857;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .books-empty {
+    text-align: center;
+    padding: 3rem;
+    border: 1px dashed rgba(15, 23, 42, 0.2);
+    border-radius: 18px;
+    background: #fff;
+  }
+</style>
+
+{% set first_book = books[0] if books else None %}
+
+<section class="books-hero">
+  <p class="eyebrow">MongoDB powered</p>
+  <h1>Leadership Library</h1>
+  <p>Each title is a 5-page micro book stored in MongoDB’s <code>books</code> collection. We render the data directly without touching the older TXT loaders.</p>
+  <div class="hero-cta" style="margin-top: 1.5rem;">
+    <a class="primary" href="{{ first_book and '/books/' ~ first_book.slug or '/books' }}">Continue reading</a>
+    <span style="margin-left: 1rem; color: #475467;">5 leaders · 25 pages · One tap access</span>
+  </div>
+</section>
+
+{% if books %}
+<section class="books-grid" aria-label="Available books">
+  {% for book in books %}
+  <article class="books-card">
+    <header>
+      <p class="eyebrow">{{ book.party or "Independent" }}</p>
+      <h2>{{ book.name }}</h2>
+      <p class="meta">
+        {{ book.birth_date }}
+        {% if book.death_date %}
+        – {{ book.death_date }}
+        {% endif %}
+        · {{ book.birth_place }}
+        {% if book.death_place %}
+        · {{ book.death_place }}
+        {% endif %}
+      </p>
+    </header>
+    {% if book.roles %}
+    <ul class="roles">
+      {% for role in book.roles[:3] %}
+      <li>{{ role }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if book.awards %}
+    <p class="meta"><strong>Awards:</strong> {{ book.awards | join(", ") }}</p>
+    {% endif %}
+    {% set preview_text = (book.pages[0] if book.pages else "Content coming soon.") %}
+    <p class="excerpt">
+      {{ preview_text | truncate(180, True, "…") }}
+    </p>
+    <footer>
+      <span class="badge">{{ book.total_pages }} pages</span>
+      <a class="nav-btn ghost" href="/books/{{ book.slug }}">Open reader</a>
+    </footer>
+  </article>
+  {% endfor %}
+</section>
+{% else %}
+<div class="books-empty">
+  <h3>No books found</h3>
+  <p>Ensure MongoDB is running and seeded with the five leader documents. The UI reads existing data only.</p>
+</div>
+{% endif %}
+{% endblock %}
+

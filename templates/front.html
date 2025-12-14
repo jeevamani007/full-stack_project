@@ -1,0 +1,1110 @@
+{% extends "base.html" %}
+{% block title %}e-Sevai Control Room{% endblock %}
+{% block content %}
+<style>
+  .library-preview {
+    margin-top: 4rem;
+    padding: 2.5rem;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(16, 24, 40, 0.08);
+  }
+
+  .library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .library-card {
+    padding: 1.5rem;
+    border: 1px solid rgba(16, 24, 40, 0.08);
+    border-radius: 16px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .library-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(16, 24, 40, 0.08);
+  }
+
+  .library-card .lifespan {
+    font-size: 0.95rem;
+    color: #475467;
+  }
+
+  .library-card .known-for {
+    font-size: 0.95rem;
+    color: #1f2937;
+  }
+
+  .library-card .role-list {
+    padding-left: 1.25rem;
+    margin: 0;
+    color: #475467;
+    font-size: 0.9rem;
+  }
+
+  .library-card-actions {
+    margin-top: auto;
+  }
+
+  .library-card .link-btn {
+    padding-left: 0;
+  }
+
+  .library-cta {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .library-preview {
+      padding: 1.5rem;
+    }
+  }
+</style>
+<section class="hero gov-building-pattern">
+  <div class="hero-copy">
+    <span class="pill">Official Government UX</span>
+    <p class="eyebrow">Tamil Nadu e-Governance</p>
+    <h1>Public services with clarity, trust and reach.</h1>
+    <p class="subtitle">
+      Track certificates end-to-end with live bulletins, AI chat support, and secure registration that mirrors the
+      e-Sevai Control Room experience.
+    </p>
+    <div class="hero-cta">
+      <button type="button" class="primary" data-scroll-target="#live">See live mission feed</button>
+      <a class="link-btn" href="https://www.tnesevai.tn.gov.in/" target="_blank" rel="noreferrer">tnesevai.tn.gov.in</a>
+    </div>
+    <div class="hero-highlights">
+      <div>
+        <strong>24x7</strong>
+        <span>Operations</span>
+      </div>
+      <div>
+        <strong>3500+</strong>
+        <span>e-Sevai centers</span>
+      </div>
+      <div>
+        <strong>12+</strong>
+        <span>Departments</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-badge">
+      <p>Gov UX 2.0</p>
+      <span>Unified citizen workspace</span>
+    </div>
+    <div class="hero-frame">
+      <div class="hero-rings"></div>
+      <div class="hero-kpi">
+        <p>Daily certificates</p>
+        <strong>58,240</strong>
+        <span>Revenue · Welfare · Transport</span>
+      </div>
+      <div class="hero-card">
+        <p>Control room</p>
+        <h3>Seamless review + dispatch</h3>
+        <ul>
+          <li>Live scraping + SSE ticker</li>
+          <li>Guided video walkthrough</li>
+          <li>AI support desk</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="auth-panel" id="login">
+    <div class="auth-header">
+      <p class="eyebrow">Quick access</p>
+      <div class="auth-toggle" role="group" aria-label="Login type">
+        <button type="button" class="toggle active" data-login-mode="Citizen">Citizen</button>
+        <button type="button" class="toggle" data-login-mode="Operator">Operator</button>
+      </div>
+    </div>
+    <form class="auth-form" data-login-form>
+      <label>
+        <span data-login-label>Citizen User ID</span>
+        <input type="text" name="loginId" placeholder="e.g. TN-XXXX-1234" autocomplete="username" required />
+      </label>
+      <label>
+        <span>Registered Email</span>
+        <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" placeholder="Enter your portal password" autocomplete="current-password"
+          required />
+      </label>
+      <div class="otp-block hidden" data-login-otp-block>
+        <label>
+          <span>One Time Password</span>
+          <input type="text" name="otp" placeholder="Enter 6-digit OTP" maxlength="6" inputmode="numeric"
+            autocomplete="one-time-code" />
+        </label>
+        <p class="otp-hint">OTP expires in 5 minutes. Resend if you didn’t receive it.</p>
+      </div>
+      <div class="auth-actions">
+        <button type="button" class="primary" data-login-send>Send OTP</button>
+        <button type="button" class="nav-btn ghost" data-login-verify disabled>Verify &amp; Login</button>
+        <button type="button" class="btn-link" data-open-registration>Create new account</button>
+      </div>
+    </form>
+    <p class="auth-hint" data-login-status>Provide your User ID, email, and password to receive an OTP by email.</p>
+  </div>
+</section>
+
+<section class="trusted-strip" aria-label="Trusted by departments">
+  <p>Trusted by Revenue, Agriculture, Transport, Social Welfare and more</p>
+  <div class="trusted-dots" aria-hidden="true"></div>
+</section>
+
+<section class="stats-banner" aria-label="Service performance highlights">
+  {% for stat in stats %}
+  <article class="stat-card">
+    <p class="stat-value">{{ stat.value }}</p>
+    <p class="stat-label">{{ stat.label }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="media-hub" aria-label="Live updates and tutorial video">
+  <div class="media-copy">
+    <p class="eyebrow">Live mission control</p>
+    <h2>Real-time bulletin + official walkthrough</h2>
+    <p>
+      Every line you see below comes directly from the FastAPI streaming endpoint (<code>/stream</code>). The video
+      panel pulls
+      the autogenerated tutorial (<code>/tutorial-video</code>), keeping operators and citizens aligned on procedures.
+    </p>
+  </div>
+  <div class="media-grid">
+    <section class="stream-panel" id="live">
+      <div class="panel-header">
+        <p class="eyebrow">Live SSE bulletin</p>
+        <span class="status-pill connecting" data-stream-status>connecting</span>
+      </div>
+      <p class="stream-current" data-stream-current>Connecting to stream…</p>
+      <div class="stream-list" data-stream-list>
+        <div class="stream-item placeholder">No updates yet.</div>
+      </div>
+    </section>
+    <section class="video-panel card" id="video">
+      <div class="panel-header">
+        <p class="eyebrow">Tutorial video</p>
+        <h2>Official walkthrough</h2>
+      </div>
+      <video class="tutorial-video" controls preload="metadata" src="/tutorial-video">
+        <track kind="captions" />
+        Your browser does not support embedded videos.
+        <a href="/tutorial-video" target="_blank" rel="noreferrer">Open the MP4 directly.</a>
+      </video>
+      <p class="helper-text">
+        The file is rendered by MoviePy in FastAPI (<code>/tutorial-video</code>). Regenerate via
+        <code>python app.py</code> when the content changes.
+      </p>
+    </section>
+  </div>
+</section>
+
+<!-- Rainfall Dashboard Section -->
+<section class="rainfall-dashboard" id="rainfall" aria-label="Tamil Nadu Rainfall Data Dashboard">
+  <div class="media-copy">
+    <p class="eyebrow">Live Weather Data</p>
+    <h2>Tamil Nadu Rainfall Monitoring</h2>
+    <p>
+      Real-time rainfall data from Tamil Nadu Agrisnet. Data is automatically scraped daily and displayed with
+      interactive charts.
+      Click "Update Now" to fetch latest data or view historical trends.
+    </p>
+  </div>
+
+  <div class="rainfall-controls">
+    <button type="button" class="primary" id="update-rainfall-btn" onclick="updateRainfallData()">
+      <span id="update-btn-text">Update Now</span>
+      <span id="update-btn-loader" class="loader" style="display: none;">⏳</span>
+    </button>
+    <button type="button" class="secondary" onclick="toggleRainfallStream()">
+      <span id="stream-btn-text">Start Live Stream</span>
+    </button>
+    <div class="rainfall-status">
+      <span class="status-pill" id="rainfall-status">Ready</span>
+      <span id="last-update">Last updated: Never</span>
+    </div>
+  </div>
+
+  <div class="rainfall-stats-grid">
+    <div class="stat-card">
+      <p class="stat-label">Total Locations</p>
+      <strong class="stat-value" id="total-locations">-</strong>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Latest Update</p>
+      <strong class="stat-value" id="latest-date">-</strong>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Data Points</p>
+      <strong class="stat-value" id="data-points">-</strong>
+    </div>
+  </div>
+
+  <div class="rainfall-charts-grid">
+    <div class="chart-container card">
+      <div class="panel-header">
+        <p class="eyebrow">Rainfall by Location</p>
+        <h3>Current Monsoon Rainfall</h3>
+      </div>
+      <canvas id="rainfall-chart"></canvas>
+    </div>
+
+    <div class="chart-container card">
+      <div class="panel-header">
+        <p class="eyebrow">PDN Analysis</p>
+        <h3>Percentage Departure from Normal</h3>
+      </div>
+      <canvas id="pdn-chart"></canvas>
+    </div>
+  </div>
+
+  <div class="rainfall-table-container card">
+    <div class="panel-header">
+      <p class="eyebrow">Detailed Data</p>
+      <h3>All Locations Rainfall Data</h3>
+    </div>
+    <div class="table-wrapper">
+      <table id="rainfall-table" class="data-table">
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Current Monsoon</th>
+            <th>Normal</th>
+            <th>PDN (%)</th>
+            <th>Last Updated</th>
+          </tr>
+        </thead>
+        <tbody id="rainfall-table-body">
+          <tr>
+            <td colspan="5" class="loading">Loading data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="rainfall-stream-panel card" id="rainfall-stream" style="display: none;">
+    <div class="panel-header">
+      <p class="eyebrow">Live Scraping Stream</p>
+      <span class="status-pill connecting" id="rainfall-stream-status">connecting</span>
+    </div>
+    <p class="stream-current" id="rainfall-stream-current">Connecting to stream…</p>
+    <div class="stream-list" id="rainfall-stream-list">
+      <div class="stream-item placeholder">No updates yet.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rainfall-dashboard {
+    margin-top: 4rem;
+    padding: 2.5rem;
+    background: #f8fafc;
+    border-radius: 18px;
+  }
+
+  .rainfall-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+
+  .rainfall-status {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #475467;
+  }
+
+  .rainfall-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .stat-card {
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    color: #475467;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+    color: #1f2937;
+    display: block;
+  }
+
+  .rainfall-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .chart-container {
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+  }
+
+  .chart-container canvas {
+    max-height: 400px;
+  }
+
+  .rainfall-table-container {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    margin-top: 1rem;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .data-table th {
+    background: #f8fafc;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: #1f2937;
+    border-bottom: 2px solid #e5e7eb;
+  }
+
+  .data-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    color: #475467;
+  }
+
+  .data-table tr:hover {
+    background: #f8fafc;
+  }
+
+  .data-table .loading {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280;
+  }
+
+  .rainfall-stream-panel {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
+  }
+
+  .loader {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .rainfall-dashboard {
+      padding: 1.5rem;
+    }
+
+    .rainfall-charts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rainfall-controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .rainfall-status {
+      margin-left: 0;
+      justify-content: space-between;
+    }
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  let rainfallChart = null;
+  let pdnChart = null;
+  let rainfallStreamSource = null;
+  let isStreaming = false;
+
+  // Initialize charts
+  function initRainfallCharts() {
+    const ctx1 = document.getElementById('rainfall-chart');
+    const ctx2 = document.getElementById('pdn-chart');
+
+    if (ctx1 && !rainfallChart) {
+      rainfallChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'Current Monsoon Rainfall (mm)',
+            data: [],
+            backgroundColor: 'rgba(59, 130, 246, 0.6)',
+            borderColor: 'rgba(59, 130, 246, 1)',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              display: true
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Rainfall (mm)'
+              }
+            },
+            x: {
+              ticks: {
+                maxRotation: 45,
+                minRotation: 45
+              }
+            }
+          }
+        }
+      });
+    }
+
+    if (ctx2 && !pdnChart) {
+      pdnChart = new Chart(ctx2, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'PDN (%)',
+            data: [],
+            borderColor: 'rgba(239, 68, 68, 1)',
+            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: {
+              display: true
+            },
+            tooltip: {
+              mode: 'index',
+              intersect: false
+            }
+          },
+          scales: {
+            y: {
+              title: {
+                display: true,
+                text: 'PDN (%)'
+              }
+            },
+            x: {
+              ticks: {
+                maxRotation: 45,
+                minRotation: 45
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  // Update rainfall data
+  async function updateRainfallData() {
+    const btn = document.getElementById('update-rainfall-btn');
+    const btnText = document.getElementById('update-btn-text');
+    const btnLoader = document.getElementById('update-btn-loader');
+    const status = document.getElementById('rainfall-status');
+
+    btn.disabled = true;
+    btnText.textContent = 'Updating...';
+    btnLoader.style.display = 'inline';
+    status.textContent = 'Updating';
+    status.className = 'status-pill connecting';
+
+    try {
+      const response = await fetch('/api/rainfall/latest');
+      const result = await response.json();
+
+      if (result.data && result.data.length > 0) {
+        updateCharts(result.data);
+        updateTable(result.data);
+        updateStats(result);
+
+        const lastUpdate = document.getElementById('last-update');
+        lastUpdate.textContent = `Last updated: ${new Date().toLocaleString()}`;
+
+        status.textContent = 'Updated';
+        status.className = 'status-pill connected';
+      } else {
+        status.textContent = 'No Data';
+        status.className = 'status-pill error';
+      }
+    } catch (error) {
+      console.error('Error updating rainfall data:', error);
+      status.textContent = 'Error';
+      status.className = 'status-pill error';
+    } finally {
+      btn.disabled = false;
+      btnText.textContent = 'Update Now';
+      btnLoader.style.display = 'none';
+    }
+  }
+
+  // Update charts with new data
+  function updateCharts(data) {
+    const locations = data.map(d => d.location);
+    const rainfallValues = data.map(d => {
+      const val = parseFloat(d.current_monsoon_rainfall?.replace(/[^\d.-]/g, '') || 0);
+      return isNaN(val) ? 0 : val;
+    });
+    const pdnValues = data.map(d => {
+      const val = parseFloat(d.pdn?.replace(/[^\d.-]/g, '') || 0);
+      return isNaN(val) ? 0 : val;
+    });
+
+    if (rainfallChart) {
+      rainfallChart.data.labels = locations;
+      rainfallChart.data.datasets[0].data = rainfallValues;
+      rainfallChart.update();
+    }
+
+    if (pdnChart) {
+      pdnChart.data.labels = locations;
+      pdnChart.data.datasets[0].data = pdnValues;
+      pdnChart.update();
+    }
+  }
+
+  // Update table
+  function updateTable(data) {
+    const tbody = document.getElementById('rainfall-table-body');
+    tbody.innerHTML = '';
+
+    data.forEach(item => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td><strong>${item.location || 'N/A'}</strong></td>
+        <td>${item.current_monsoon_rainfall || 'N/A'}</td>
+        <td>${item.normal_rainfall || 'N/A'}</td>
+        <td>${item.pdn || 'N/A'}</td>
+        <td>${item.created_at ? new Date(item.created_at).toLocaleDateString() : 'N/A'}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  // Update stats
+  function updateStats(result) {
+    document.getElementById('total-locations').textContent = result.count || 0;
+    document.getElementById('latest-date').textContent = result.date ? new Date(result.date).toLocaleDateString() : 'N/A';
+    document.getElementById('data-points').textContent = result.count || 0;
+  }
+
+  // Toggle rainfall stream
+  function toggleRainfallStream() {
+    const streamPanel = document.getElementById('rainfall-stream');
+    const streamBtn = document.getElementById('stream-btn-text');
+
+    if (isStreaming) {
+      if (rainfallStreamSource) {
+        rainfallStreamSource.close();
+        rainfallStreamSource = null;
+      }
+      streamPanel.style.display = 'none';
+      streamBtn.textContent = 'Start Live Stream';
+      isStreaming = false;
+    } else {
+      streamPanel.style.display = 'block';
+      streamBtn.textContent = 'Stop Live Stream';
+      startRainfallStream();
+      isStreaming = true;
+    }
+  }
+
+  // Start rainfall stream
+  function startRainfallStream() {
+    const statusEl = document.getElementById('rainfall-stream-status');
+    const currentEl = document.getElementById('rainfall-stream-current');
+    const listEl = document.getElementById('rainfall-stream-list');
+
+    // Close existing connection
+    if (rainfallStreamSource) {
+      try {
+        rainfallStreamSource.close();
+      } catch (e) {
+        console.warn('Error closing existing stream:', e);
+      }
+      rainfallStreamSource = null;
+    }
+
+    // Clear previous messages
+    listEl.innerHTML = '<div class="stream-item placeholder">Connecting...</div>';
+
+    statusEl.textContent = 'connecting';
+    statusEl.className = 'status-pill connecting';
+    currentEl.textContent = 'Connecting to stream…';
+
+    let reconnectAttempts = 0;
+    const maxReconnectAttempts = 5;
+    let reconnectTimeout = null;
+
+    const connect = () => {
+      try {
+        console.log('Attempting to connect to /stream/rainfall...');
+
+        // Create new EventSource with full URL to avoid relative path issues
+        const streamUrl = window.location.origin + '/stream/rainfall';
+        console.log('Connecting to:', streamUrl);
+
+        rainfallStreamSource = new EventSource(streamUrl);
+
+        rainfallStreamSource.onopen = () => {
+          console.log('EventSource connection opened');
+          reconnectAttempts = 0; // Reset on successful connection
+          statusEl.textContent = 'connected';
+          statusEl.className = 'status-pill connected';
+          currentEl.textContent = 'Connected. Starting scrape...';
+
+          // Clear placeholder
+          if (listEl.firstChild && listEl.firstChild.classList.contains('placeholder')) {
+            listEl.innerHTML = '';
+          }
+        };
+
+        rainfallStreamSource.onmessage = (event) => {
+          const text = event.data?.trim();
+          console.log('Received message:', text);
+
+          if (!text) {
+            return;
+          }
+
+          // Check for completion
+          if (text === '[DONE]') {
+            console.log('Stream completed');
+            statusEl.textContent = 'completed';
+            statusEl.className = 'status-pill connected';
+            currentEl.textContent = 'Scraping completed successfully!';
+
+            // Refresh data after scraping
+            setTimeout(() => {
+              updateRainfallData();
+            }, 1000);
+
+            // Close connection after completion
+            setTimeout(() => {
+              if (rainfallStreamSource) {
+                rainfallStreamSource.close();
+                rainfallStreamSource = null;
+              }
+            }, 2000);
+
+            return;
+          }
+
+          // Update current message
+          currentEl.textContent = text;
+
+          // Add to list
+          const div = document.createElement('div');
+          div.className = 'stream-item';
+          div.textContent = text;
+          listEl.insertBefore(div, listEl.firstChild);
+
+          // Keep only last 50 items
+          while (listEl.children.length > 50) {
+            listEl.removeChild(listEl.lastChild);
+          }
+        };
+
+        rainfallStreamSource.onerror = (error) => {
+          console.error('EventSource error:', error);
+          console.error('EventSource readyState:', rainfallStreamSource?.readyState);
+          // readyState: 0=CONNECTING, 1=OPEN, 2=CLOSED
+
+          const readyState = rainfallStreamSource?.readyState;
+
+          // If connection was never established (readyState 0 or 2), try to reconnect
+          if (readyState === 0 || readyState === 2) {
+            // Only reconnect if we haven't exceeded max attempts
+            if (reconnectAttempts < maxReconnectAttempts) {
+              reconnectAttempts++;
+              console.log(`Reconnection attempt ${reconnectAttempts}/${maxReconnectAttempts}`);
+              statusEl.textContent = 'reconnecting';
+              statusEl.className = 'status-pill connecting';
+              currentEl.textContent = `Connection error. Reconnecting... (${reconnectAttempts}/${maxReconnectAttempts})`;
+
+              // Close current connection
+              if (rainfallStreamSource) {
+                try {
+                  rainfallStreamSource.close();
+                } catch (e) {
+                  console.warn('Error closing stream on error:', e);
+                }
+                rainfallStreamSource = null;
+              }
+
+              // Exponential backoff: 2s, 4s, 8s, 16s, 32s
+              const delay = Math.min(2000 * Math.pow(2, reconnectAttempts - 1), 30000);
+              console.log(`Reconnecting in ${delay}ms...`);
+
+              // Clear any existing timeout
+              if (reconnectTimeout) {
+                clearTimeout(reconnectTimeout);
+              }
+
+              reconnectTimeout = setTimeout(() => {
+                connect();
+              }, delay);
+            } else {
+              // Max attempts reached
+              console.error('Max reconnection attempts reached');
+              statusEl.textContent = 'failed';
+              statusEl.className = 'status-pill error';
+              currentEl.textContent = 'Connection failed after multiple attempts. Please try again.';
+
+              if (rainfallStreamSource) {
+                try {
+                  rainfallStreamSource.close();
+                } catch (e) {
+                  console.warn('Error closing stream:', e);
+                }
+                rainfallStreamSource = null;
+              }
+
+              // Add error message to list
+              const errorDiv = document.createElement('div');
+              errorDiv.className = 'stream-item';
+              errorDiv.style.color = '#ef4444';
+              errorDiv.textContent = 'Stream connection failed. Please check server logs and try again.';
+              listEl.insertBefore(errorDiv, listEl.firstChild);
+            }
+          }
+        };
+
+      } catch (error) {
+        console.error('Error creating EventSource:', error);
+        statusEl.textContent = 'error';
+        statusEl.className = 'status-pill error';
+        currentEl.textContent = `Error: ${error.message}`;
+      }
+    };
+
+    // Start initial connection
+    connect();
+  }
+
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    initRainfallCharts();
+    updateRainfallData();
+
+    // Auto-refresh every 5 minutes
+    setInterval(updateRainfallData, 5 * 60 * 1000);
+  });
+</script>
+
+<section class="assurance-grid" aria-label="Service assurance highlights">
+  <article>
+    <h3>Security first</h3>
+    <p>Encrypted registration, OTP ready login and hashed passwords to mirror government compliance.</p>
+  </article>
+  <article>
+    <h3>Citizen centric</h3>
+    <p>Plain-language Tamil & English hints, keyboard-friendly forms and automated profile cards.</p>
+  </article>
+  <article>
+    <h3>Operations ready</h3>
+    <p>Streaming dashboards, AI help desk with LangChain + OpenAI and exportable stats for field officers.</p>
+  </article>
+</section>
+
+<section class="services-grid" id="services">
+  <div class="panel-header">
+    <p class="eyebrow">Supported certificates</p>
+    <h2>Revenue department services inside e-Sevai</h2>
+  </div>
+  <div class="grid">
+    {% for service in services %}
+    <article class="service-card">
+      <p class="service-code">{{ service.code }}</p>
+      <h3>{{ service.title }}</h3>
+      <p>{{ service.description }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="feature-showcase" aria-label="Highlighted certificates and services">
+  <div class="panel-header">
+    <p class="eyebrow">Citizen-first features</p>
+    <h2>What you can request inside this workspace</h2>
+  </div>
+  <div class="feature-grid">
+    {% for feature in feature_cards %}
+    <article class="feature-card">
+      <h3>{{ feature.title }}</h3>
+      <ul>
+        {% for point in feature.points %}
+        <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="timeline" id="steps">
+  <div class="panel-header">
+    <p class="eyebrow">How it works</p>
+    <h2>4 checkpoints from registration to download</h2>
+  </div>
+  <ol>
+    {% for step in steps %}
+    <li>
+      <div class="timeline-step">
+        <span class="timeline-index">{{ loop.index }}</span>
+        <div>
+          <h3>{{ step.title }}</h3>
+          <ul>
+            {% for detail in step.details %}
+            <li>{{ detail }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% if books_preview %}
+<section class="library-preview" aria-label="Leadership library highlights">
+  <div class="panel-header">
+    <p class="eyebrow">Leadership library</p>
+    <h2>5-page briefs on national icons</h2>
+    <p>We maintain curated, single-sitting biographies for five leaders. Each profile is stored inside MongoDB and
+      rendered live.</p>
+  </div>
+  <div class="library-grid">
+    {% for book in books_preview %}
+    <article class="library-card">
+      {% if book.image_url %}
+      <img src="{{ book.image_url }}" alt="{{ book.name }}"
+        style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+      {% endif %}
+      <p class="eyebrow">{{ book.party or "Independent" }}</p>
+      <h3>{{ book.name }}</h3>
+      <p class="lifespan">
+        {{ book.birth_date }}
+        {% if book.death_date %}
+        – {{ book.death_date }}
+        {% endif %}
+      </p>
+      <p class="known-for">{{ book.known_for }}</p>
+      {% if book.roles %}
+      <ul class="role-list">
+        {% for role in book.roles[:2] %}
+        <li>{{ role }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <div class="library-card-actions">
+        <a class="link-btn" href="/books/{{ book.slug }}">Read 5 pages</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="library-cta">
+    <a class="primary" href="{{ books_library_url }}">Open the full library</a>
+  </div>
+</section>
+{% endif %}
+
+<section class="chat-panel" aria-label="e-Sevai chatbot" data-chat-panel>
+  <div class="panel-header">
+    <p class="eyebrow">Virtual help desk</p>
+    <h2>Ask the e-Sevai assistant</h2>
+  </div>
+  <div class="chat-window" data-chat-window>
+    <div class="chat-bubble assistant">Vanakkam! I am the e-Sevai virtual assistant. Ask how to register, login, upload
+      documents or track certificates.</div>
+  </div>
+  <div class="chat-input">
+    <textarea rows="2" placeholder="Eg: How do I upload my signature on the application?" data-chat-input></textarea>
+    <button type="button" class="primary" data-chat-send>Send / அனுப்பு</button>
+  </div>
+  <p class="helper-text">
+    Powered by LangChain + OpenAI through the FastAPI <code>/chat</code> endpoint. Do not share personal ID numbers
+    here.
+  </p>
+  <p class="error-text hidden" data-chat-error></p>
+</section>
+
+<div class="registration-overlay hidden" data-registration-overlay>
+  <div class="registration-modal">
+    <div class="registration-form-container">
+      <div class="registration-form-header">
+        <h2>New User Registration / புதிய பயனர் பதிவு</h2>
+        <button type="button" class="close-btn" aria-label="Close" data-close-registration>×</button>
+      </div>
+      <form class="registration-form" data-registration-form novalidate>
+        <div class="form-row">
+          <div class="form-column">
+            <label for="fullName"><span class="required">*</span> Full Name / முழு பெயர்</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter Your Full Name" />
+            <span class="field-error" data-error="fullName"></span>
+          </div>
+          <div class="form-column">
+            <label for="dateOfBirth">Date of Birth / பிறந்த தேதி (DD-MM-YYYY)</label>
+            <input type="text" id="dateOfBirth" name="dateOfBirth" placeholder="DD-MM-YYYY (e.g., 15-01-1990)"
+              maxlength="10" />
+            <span class="field-error" data-error="dateOfBirth"></span>
+            <p class="field-hint" style="font-size: 12px; color: #666; margin-top: 4px;">Format: DD-MM-YYYY (Optional)
+            </p>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-column">
+            <label for="district"><span class="required">*</span> District</label>
+            <select id="district" name="district">
+              <option value="">Select District</option>
+            </select>
+            <span class="field-error" data-error="district"></span>
+          </div>
+          <div class="form-column">
+            <label for="taluk"><span class="required">*</span> Taluk</label>
+            <select id="taluk" name="taluk" disabled>
+              <option value="">Select Taluk</option>
+            </select>
+            <span class="field-error" data-error="taluk"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-column">
+            <label for="mobileNumber"><span class="required">*</span> Mobile Number / கைபேசி எண்</label>
+            <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="Enter Your Mobile Number"
+              maxlength="10" />
+            <span class="field-error" data-error="mobileNumber"></span>
+          </div>
+          <div class="form-column">
+            <label for="email">Email Id / மின்னஞ்சல் முகவரி</label>
+            <input type="email" id="email" name="email" placeholder="Enter Your Email Id" />
+            <span class="field-error" data-error="email"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-column">
+            <label for="aadharNo"><span class="required">*</span> Aadhar No / ஆதார் எண்</label>
+            <input type="text" id="aadharNo" name="aadharNo" placeholder="Enter Your Aadhar No" maxlength="12" />
+            <span class="field-error" data-error="aadharNo"></span>
+          </div>
+          <div class="form-column">
+            <label for="loginId"><span class="required">*</span> Login Id / உள்நுழை ஐடி</label>
+            <input type="text" id="loginId" name="loginId" placeholder="Enter Your Desired Login Id" />
+            <span class="field-error" data-error="loginId"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-column">
+            <label for="password"><span class="required">*</span> Password / கடவுச்சொல்</label>
+            <input type="password" id="password" name="password" placeholder="Enter Your Password" />
+            <span class="field-error" data-error="password"></span>
+          </div>
+          <div class="form-column">
+            <label for="confirmPassword"><span class="required">*</span> Confirm Password / கடவுச்சொல்லை
+              உறுதிப்படுத்துக</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Please Confirm Password" />
+            <span class="field-error" data-error="confirmPassword"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-column">
+            <label for="registrationId">Registration ID (Optional)</label>
+            <input type="text" id="registrationId" name="registrationId" placeholder="Auto-generated if left blank" />
+            <span class="field-error" data-error="registrationId"></span>
+          </div>
+          <div class="form-column">
+            <div class="captcha-section">
+              <label for="captcha"><span class="required">*</span> Captcha</label>
+              <div class="captcha-container">
+                <div class="captcha-display" data-captcha-display>-----</div>
+                <button type="button" class="captcha-refresh" data-captcha-refresh
+                  aria-label="Refresh captcha">↻</button>
+                <input type="text" id="captcha" name="captcha" placeholder="Enter Captcha Code" />
+              </div>
+              <p class="captcha-hint">Captcha is not case sensitive</p>
+              <span class="field-error" data-error="captcha"></span>
+            </div>
+          </div>
+        </div>
+        <div class="submit-status hidden" data-submit-status></div>
+        <div class="form-actions">
+          <button type="submit" class="submit-btn" data-submit-text>Submit Registration</button>
+          <button type="button" class="cancel-btn" data-close-registration>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

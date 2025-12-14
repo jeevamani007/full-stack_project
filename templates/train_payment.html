@@ -1,0 +1,427 @@
+{% extends "base.html" %}
+{% block title %}Payment - Train Booking - e-Sevai{% endblock %}
+{% block content %}
+<div class="payment-page">
+  <div class="payment-hero">
+    <h1>Complete Payment / பணம் செலுத்துங்கள்</h1>
+    <p class="payment-subtitle">Please complete your payment to confirm your train ticket booking.</p>
+  </div>
+
+  <div class="payment-container" id="payment-container">
+    <div class="loading-state" id="payment-loading">
+      <div class="loader-spinner"></div>
+      <p>Loading payment details...</p>
+    </div>
+
+    <div class="payment-content" id="payment-content" style="display: none;">
+      <!-- Booking Summary -->
+      <div class="booking-summary-card">
+        <h3>Booking Summary / பதிவு சுருக்கம்</h3>
+        <div class="summary-details" id="booking-summary">
+          <!-- Will be populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Payment Method Selection -->
+      <div class="payment-method-card">
+        <h3>Payment Method / பணம் செலுத்தும் முறை</h3>
+        <div class="payment-methods">
+          <label class="payment-method-option">
+            <input type="radio" name="payment_method" value="dummy" checked>
+            <span class="method-name">Dummy Payment (Test Mode) / சோதனை பணம்</span>
+            <span class="method-description">This is a test payment method for development</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Payment Amount -->
+      <div class="payment-amount-card">
+        <div class="amount-row">
+          <span class="amount-label">Total Amount / மொத்த தொகை:</span>
+          <span class="amount-value" id="total-amount">₹0</span>
+        </div>
+      </div>
+
+      <!-- Payment Button -->
+      <div class="payment-actions">
+        <button type="button" id="process-payment-btn" class="btn-primary btn-large">
+          Pay Now / இப்போது செலுத்துங்கள்
+        </button>
+        <button type="button" id="cancel-payment-btn" class="btn-secondary btn-large">
+          Cancel Booking / பதிவை ரத்துசெய்
+        </button>
+      </div>
+
+      <!-- Payment Status -->
+      <div id="payment-status" class="payment-status hidden"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Get URL parameters
+const urlParams = new URLSearchParams(window.location.search);
+const paymentId = urlParams.get('payment_id');
+const familyId = urlParams.get('family_id');
+
+let bookingData = null;
+
+// Load booking details
+async function loadBookingDetails() {
+  if (!paymentId || !familyId) {
+    showError('Invalid payment link. Please try booking again.');
+    return;
+  }
+
+  try {
+    // Get booking details from localStorage or fetch from API
+    const storedData = localStorage.getItem('pending_booking');
+    if (storedData) {
+      bookingData = JSON.parse(storedData);
+      displayBookingSummary(bookingData);
+      document.getElementById('payment-loading').style.display = 'none';
+      document.getElementById('payment-content').style.display = 'block';
+      return;
+    }
+
+    // If not in localStorage, show error
+    showError('Booking details not found. Please start a new booking.');
+  } catch (error) {
+    console.error('Error loading booking:', error);
+    showError('Failed to load booking details.');
+  }
+}
+
+function displayBookingSummary(data) {
+  const summaryEl = document.getElementById('booking-summary');
+  const amountEl = document.getElementById('total-amount');
+  
+  summaryEl.innerHTML = `
+    <div class="summary-item">
+      <span class="summary-label">Train:</span>
+      <span class="summary-value">${data.train_name || 'N/A'} (${data.train_id || 'N/A'})</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Route:</span>
+      <span class="summary-value">${data.place || 'N/A'} → ${data.reach_name || 'N/A'}</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Travel Date:</span>
+      <span class="summary-value">${data.date || 'N/A'}</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Seat Class:</span>
+      <span class="summary-value">${data.seat_class || 'N/A'}</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Reserved Seats:</span>
+      <span class="summary-value">${(data.reserved_seats || []).join(', ') || 'N/A'}</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Passengers:</span>
+      <span class="summary-value">${data.packages || 0}</span>
+    </div>
+  `;
+  
+  amountEl.textContent = `₹${data.total_amount || 0}`;
+}
+
+// Process payment
+document.getElementById('process-payment-btn')?.addEventListener('click', async function() {
+  const btn = this;
+  const statusEl = document.getElementById('payment-status');
+  
+  btn.disabled = true;
+  btn.textContent = 'Processing Payment... / பணம் செயலாக்குகிறது...';
+  statusEl.classList.remove('hidden', 'success', 'error');
+  statusEl.classList.add('info');
+  statusEl.innerHTML = '<div class="loader-spinner" style="margin:0 auto 10px;"></div><p>Processing your payment...</p>';
+  statusEl.style.display = 'block';
+
+  try {
+    const response = await fetch('/api/train-booking/process-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        payment_id: paymentId,
+        family_data_id: parseInt(familyId),
+        train_name: bookingData?.train_name,
+        seat_class: bookingData?.seat_class,
+        place: bookingData?.place,
+        reach_name: bookingData?.reach_name
+      })
+    });
+
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || data.message || 'Payment failed');
+    }
+
+    statusEl.classList.remove('info', 'error');
+    statusEl.classList.add('success');
+    statusEl.innerHTML = `
+      <div class="success-icon">✓</div>
+      <h3>Payment Successful! / பணம் வெற்றிகரமாக!</h3>
+      <p>${data.message}</p>
+      <p><strong>Booking ID:</strong> ${data.family_data_id}</p>
+      <p><strong>Seats:</strong> ${(data.assigned_seats || []).join(', ')}</p>
+      <p class="redirect-note">Redirecting to booking confirmation...</p>
+    `;
+
+    // Clear stored booking data
+    localStorage.removeItem('pending_booking');
+
+    setTimeout(() => {
+      window.location.href = `/train-booking?booking_id=${data.family_data_id}`;
+    }, 3000);
+  } catch (error) {
+    statusEl.classList.remove('info', 'success');
+    statusEl.classList.add('error');
+    statusEl.innerHTML = `
+      <div class="error-icon">✗</div>
+      <h3>Payment Failed / பணம் தோல்வி</h3>
+      <p>${error.message}</p>
+    `;
+    btn.disabled = false;
+    btn.textContent = 'Pay Now / இப்போது செலுத்துங்கள்';
+  }
+});
+
+// Cancel booking
+document.getElementById('cancel-payment-btn')?.addEventListener('click', async function() {
+  if (!confirm('Are you sure you want to cancel this booking? / இந்த பதிவை ரத்துசெய்ய விரும்புகிறீர்களா?')) {
+    return;
+  }
+
+  const btn = this;
+  btn.disabled = true;
+  btn.textContent = 'Cancelling... / ரத்துசெய்கிறது...';
+
+  try {
+    const loginId = (localStorage.getItem('login_id') || '').trim();
+    if (!loginId) {
+      throw new Error('Please login first');
+    }
+
+    const response = await fetch('/api/train-booking/cancel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        family_data_id: parseInt(familyId),
+        login_id: loginId
+      })
+    });
+
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || data.message || 'Cancellation failed');
+    }
+
+    alert(`Booking cancelled successfully. ${data.promoted_count || 0} waiting list user(s) promoted.`);
+    localStorage.removeItem('pending_booking');
+    window.location.href = '/train-booking';
+  } catch (error) {
+    alert(`Cancellation failed: ${error.message}`);
+    btn.disabled = false;
+    btn.textContent = 'Cancel Booking / பதிவை ரத்துசெய்';
+  }
+});
+
+function showError(message) {
+  const container = document.getElementById('payment-container');
+  container.innerHTML = `
+    <div class="error-state">
+      <div class="error-icon">✗</div>
+      <h3>Error</h3>
+      <p>${message}</p>
+      <a href="/train-booking" class="btn-primary">Go Back to Booking / பதிவுக்கு திரும்பு</a>
+    </div>
+  `;
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+  loadBookingDetails();
+});
+</script>
+
+<style>
+.payment-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.payment-hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.payment-hero h1 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.payment-subtitle {
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+.payment-container {
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.booking-summary-card,
+.payment-method-card,
+.payment-amount-card {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.booking-summary-card h3,
+.payment-method-card h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  font-weight: 600;
+  color: #555;
+}
+
+.summary-value {
+  color: #2c3e50;
+}
+
+.payment-method-option {
+  display: block;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: all 0.3s;
+}
+
+.payment-method-option:hover {
+  border-color: #3498db;
+  background: #f0f8ff;
+}
+
+.payment-method-option input[type="radio"] {
+  margin-right: 10px;
+}
+
+.method-name {
+  font-weight: 600;
+  color: #2c3e50;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.method-description {
+  font-size: 14px;
+  color: #7f8c8d;
+}
+
+.payment-amount-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.amount-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24px;
+}
+
+.amount-label {
+  font-weight: 600;
+}
+
+.amount-value {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.payment-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn-large {
+  flex: 1;
+  padding: 15px 30px;
+  font-size: 18px;
+}
+
+.payment-status {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.payment-status.hidden {
+  display: none;
+}
+
+.payment-status.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.payment-status.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.payment-status.info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+.success-icon, .error-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.error-state {
+  text-align: center;
+  padding: 40px;
+}
+
+.error-state .error-icon {
+  font-size: 64px;
+  color: #e74c3c;
+  margin-bottom: 20px;
+}
+</style>
+{% endblock %}
+

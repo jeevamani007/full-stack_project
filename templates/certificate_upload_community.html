@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Upload Community Certificate - e-Sevai{% endblock %}
+{% block content %}
+<div class="certificate-upload-page">
+  <div class="upload-hero">
+    <h1>Upload Community Certificate Images / சமூக சான்றிதழ் படங்களை பதிவேற்ற</h1>
+    <p class="upload-subtitle">Upload your Aadhaar and Community Certificate images for verification</p>
+  </div>
+
+  <form class="certificate-upload-form" id="upload-form" enctype="multipart/form-data">
+    <input type="hidden" name="application_id" id="application-id-input" />
+    <input type="hidden" name="login_id" id="login-id-input" />
+
+    <div class="form-section">
+      <h2 class="section-title">Upload Documents / ஆவணங்களை பதிவேற்ற</h2>
+      
+      <div class="form-group">
+        <label for="aadhar_image_1">Aadhaar Image 1 / ஆதார் படம் 1 <span class="required">*</span></label>
+        <input type="file" id="aadhar_image_1" name="aadhar_image_1" accept=".jpg,.jpeg,.png" required />
+        <p class="file-hint">Upload Aadhaar front side image (JPG, PNG only)</p>
+      </div>
+
+      <div class="form-group">
+        <label for="aadhar_image_2">Aadhaar Image 2 / ஆதார் படம் 2</label>
+        <input type="file" id="aadhar_image_2" name="aadhar_image_2" accept=".jpg,.jpeg,.png" />
+        <p class="file-hint">Upload Aadhaar back side image (Optional - JPG, PNG only)</p>
+      </div>
+
+      <div class="form-group">
+        <label for="community_certificate_image">Community Certificate Image / சமூக சான்றிதழ் படம் <span class="required">*</span></label>
+        <input type="file" id="community_certificate_image" name="community_certificate_image" accept=".jpg,.jpeg,.png" required />
+        <p class="file-hint">Upload your existing Community Certificate image (JPG, PNG only)</p>
+      </div>
+
+      <div class="info-box">
+        <p>
+          <strong>Note:</strong> The system will automatically extract and verify your details (Name, Father's Name, Mother's Name, Date of Birth) from the uploaded certificate image against your registration. /
+          <strong>குறிப்பு:</strong> கணினி பதிவேற்றப்பட்ட சான்றிதழ் படத்திலிருந்து உங்கள் விவரங்களை (பெயர், தந்தையின் பெயர், தாயின் பெயர், பிறந்த தேதி) தானாக பிரித்தெடுத்து உங்கள் பதிவுடன் சரிபார்க்கும்.
+        </p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" id="submit-btn">Upload & Verify / பதிவேற்றி சரிபார்</button>
+      <a href="/certificate/dashboard" class="btn-secondary">Cancel / ரத்துசெய்</a>
+    </div>
+
+    <div class="submit-status hidden" id="submit-status"></div>
+  </form>
+</div>
+
+<script>
+  // Get application_id and login_id from URL parameters
+  const urlParams = new URLSearchParams(window.location.search);
+  const applicationId = urlParams.get('application_id');
+  const loginId = localStorage.getItem('loginId') || sessionStorage.getItem('loginId');
+  
+  if (applicationId) {
+    document.getElementById('application-id-input').value = applicationId;
+  }
+  if (loginId) {
+    document.getElementById('login-id-input').value = loginId;
+  }
+
+  // Form submission
+  document.getElementById('upload-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const submitBtn = document.getElementById('submit-btn');
+    const statusDiv = document.getElementById('submit-status');
+    
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Uploading... / பதிவேற்றுகிறது...';
+    statusDiv.classList.remove('hidden');
+    statusDiv.innerHTML = '<p class="info-message">Uploading images... / படங்களை பதிவேற்றுகிறது...</p>';
+    
+    const formData = new FormData(e.target);
+    
+    try {
+      const response = await fetch('/api/certificate/upload/community', {
+        method: 'POST',
+        body: formData
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok) {
+        statusDiv.innerHTML = `<p class="success-message">${data.message || 'Images uploaded successfully! / படங்கள் வெற்றிகரமாக பதிவேற்றப்பட்டன!'}</p>`;
+        setTimeout(() => {
+          window.location.href = '/certificate/dashboard';
+        }, 2000);
+      } else {
+        statusDiv.innerHTML = `<p class="error-message">${data.detail || 'Upload failed. Please try again. / பதிவேற்றம் தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.'}</p>`;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Upload & Verify / பதிவேற்றி சரிபார்';
+      }
+    } catch (error) {
+      statusDiv.innerHTML = `<p class="error-message">Error: ${error.message} / பிழை: ${error.message}</p>`;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Upload & Verify / பதிவேற்றி சரிபார்';
+    }
+  });
+</script>
+{% endblock %}
+

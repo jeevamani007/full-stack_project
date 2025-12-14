@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+{% block title %}Official Certificate Services - e-Sevai{% endblock %}
+{% block content %}
+<div class="certificates-page gov-flag-pattern">
+  <!-- Hero Banner Section -->
+  <section class="cert-hero-banner">
+    <div class="cert-hero-content">
+      <h1 class="cert-hero-title">Citizen-First Features: Official Certificate Services</h1>
+      <p class="cert-hero-subtitle">Obtain, verify, and track your essential government documents digital</p>
+      <button type="button" class="cert-hero-cta" data-start-application>Start New Application</button>
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <div class="cert-main-layout">
+    <!-- Certificate Cards Section -->
+    <section class="cert-cards-section">
+      <div class="cert-cards-grid">
+        <!-- Community Certificate -->
+        <article class="cert-service-card">
+          <div class="cert-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
+              <circle cx="30" cy="18" r="6" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M12 30C12 26 15 24 18 24C21 24 24 26 24 30" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M24 30C24 26 27 24 30 24C33 24 36 26 36 30" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div class="cert-card-content">
+            <div class="cert-card-header">
+              <h3 class="cert-card-title">Community Certificate</h3>
+              <span class="cert-card-tag cert-tag-high-demand">High Demand</span>
+            </div>
+            <p class="cert-card-description">Obtain officially recognized community status for education, jobs, and schemes.</p>
+            <div class="cert-card-footer">
+              <span class="cert-card-id">REV-103</span>
+              <a href="/certificate/apply/community" class="cert-card-btn">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Income Certificate -->
+        <article class="cert-service-card">
+          <div class="cert-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="20" width="24" height="20" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M18 20V16C18 13.7909 19.7909 12 22 12H26C28.2091 12 30 13.7909 30 16V20" stroke="currentColor" stroke-width="2" fill="none"/>
+              <circle cx="24" cy="28" r="2" fill="currentColor"/>
+              <path d="M24 30V34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-card-content">
+            <div class="cert-card-header">
+              <h3 class="cert-card-title">Income Certificate</h3>
+              <span class="cert-card-tag cert-tag-scholarship">Scholarship Aid</span>
+            </div>
+            <p class="cert-card-description">Showcase annual family income for scholarships, fee waivers and subsidy programs.</p>
+            <div class="cert-card-footer">
+              <span class="cert-card-id">REV-102</span>
+              <a href="/certificate/apply/income" class="cert-card-btn" style="text-decoration: none; display: inline-block; text-align: center;">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Nativity Certificate -->
+        <article class="cert-service-card">
+          <div class="cert-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 12L30 20H26V28H22V20H18L24 12Z" fill="currentColor"/>
+              <path d="M12 32C12 30.8954 12.8954 30 14 30H34C35.1046 30 36 30.8954 36 32V38C36 39.1046 35.1046 40 34 40H14C12.8954 40 12 39.1046 12 38V32Z" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div class="cert-card-content">
+            <div class="cert-card-header">
+              <h3 class="cert-card-title">Nativity Certificate</h3>
+              <span class="cert-card-tag cert-tag-scholarship">Scholarship Program</span>
+            </div>
+            <p class="cert-card-description">Confirm residence proof within Tamil Nadu for college admissions or jobs.</p>
+            <div class="cert-card-footer">
+              <span class="cert-card-id">REV-115</span>
+              <a href="/certificate/apply/nativity" class="cert-card-btn" style="text-decoration: none; display: inline-block; text-align: center;">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- OBC Certificate -->
+        <article class="cert-service-card">
+          <div class="cert-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 14L30 20H26V28H22V20H18L24 14Z" fill="currentColor"/>
+              <rect x="14" y="30" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+              <text x="24" y="38" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">OBC</text>
+            </svg>
+          </div>
+          <div class="cert-card-content">
+            <div class="cert-card-header">
+              <h3 class="cert-card-title">OBC Certificate</h3>
+              <span class="cert-card-tag cert-tag-reservation">Reservation Benefits</span>
+            </div>
+            <p class="cert-card-description">Establish Other Backward Class status for reservation-linked benefits.</p>
+            <div class="cert-card-footer">
+              <span class="cert-card-id">EDU-201</span>
+              <a href="/certificate/apply/obc" class="cert-card-btn" style="text-decoration: none; display: inline-block; text-align: center;">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- First Graduate Certificate -->
+        <article class="cert-service-card">
+          <div class="cert-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 14L20 20H24V28H24V20H28L24 14Z" fill="currentColor"/>
+              <rect x="14" y="30" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M18 34L20 36L22 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="cert-card-content">
+            <div class="cert-card-header">
+              <h3 class="cert-card-title">First Graduate Certificate</h3>
+              <span class="cert-card-tag cert-tag-fee-waiver">Fee Waiver</span>
+            </div>
+            <p class="cert-card-description">Enable tuition waivers and placement for first-generation graduates.</p>
+            <div class="cert-card-footer">
+              <span class="cert-card-id">EDL-201</span>
+              <a href="/certificate/apply/first-graduate" class="cert-card-btn" style="text-decoration: none; display: inline-block; text-align: center;">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Birth Certificate -->
+        <article class="cert-service-card">
+          <div class="cert-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="12" width="20" height="24" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M18 18H30M18 22H30M18 26H24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="32" r="2" fill="currentColor"/>
+              <path d="M20 36L24 40L28 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="cert-card-content">
+            <div class="cert-card-header">
+              <h3 class="cert-card-title">Birth Certificate</h3>
+              <span class="cert-card-tag cert-tag-legal">Legal & Welfare</span>
+              <span class="cert-card-tag cert-tag-citizen-first">Citizen-First Feature</span>
+            </div>
+            <p class="cert-card-description">Register newborn details and download official birth certificate digitally.</p>
+            <div class="cert-card-footer">
+              <span class="cert-card-id">CVL-301</span>
+              <a href="/certificate/apply/birth" class="cert-card-btn" style="text-decoration: none; display: inline-block; text-align: center;">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Legal Heir Certificate -->
+        <article class="cert-service-card">
+          <div class="cert-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 8L30 16H26V24H22V16H18L24 8Z" fill="currentColor"/>
+              <rect x="12" y="28" width="24" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M16 32H32M16 36H28M16 40H24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-card-content">
+            <div class="cert-card-header">
+              <h3 class="cert-card-title">Legal Heir Certificate</h3>
+              <span class="cert-card-tag cert-tag-legal">Legal & Welfare</span>
+            </div>
+            <p class="cert-card-description">Establish legal heir status for inheritance and property transfer purposes.</p>
+            <div class="cert-card-footer">
+              <span class="cert-card-id">CVL-302</span>
+              <a href="/certificate/apply/legal-heir" class="cert-card-btn" style="text-decoration: none; display: inline-block; text-align: center;">Apply Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Voter ID Certificate -->
+        <article class="cert-service-card">
+          <div class="cert-card-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="8" width="24" height="32" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+              <circle cx="24" cy="20" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M16 30C16 26 19 24 24 24C29 24 32 26 32 30" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M20 36H28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cert-card-content">
+            <div class="cert-card-header">
+              <h3 class="cert-card-title">Voter ID Certificate</h3>
+              <span class="cert-card-tag cert-tag-legal">Legal & Welfare</span>
+              <span class="cert-card-tag cert-tag-citizen-first">Citizen-First Feature</span>
+            </div>
+            <p class="cert-card-description">Apply for Voter ID with email verification. Upload documents and get verified.</p>
+            <div class="cert-card-footer">
+              <span class="cert-card-id">VOT-401</span>
+              <a href="/certificate/apply/voter-id" class="cert-card-btn" style="text-decoration: none; display: inline-block; text-align: center;">Apply Now</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Right Sidebar -->
+    <aside class="cert-sidebar">
+      <div class="cert-sidebar-card">
+        <h3 class="cert-sidebar-title">Track Application Status</h3>
+        <div class="cert-track-form">
+          <a href="/certificate/dashboard" class="cert-track-btn">View Dashboard / டாஷ்போர்டைக் காண்க</a>
+        </div>
+      </div>
+
+      <div class="cert-sidebar-links">
+        <h4 class="cert-sidebar-section-title">Quick Links</h4>
+        <ul class="cert-sidebar-list">
+          <li>
+            <a href="#" class="cert-sidebar-link" data-link="documents">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="12" height="12" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <path d="M7 8H13M7 11H13M7 14H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Required Documents Checklist</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="cert-sidebar-link" data-link="fees">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="12" height="12" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <path d="M7 8H13M7 11H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Service Fee Structure</span>
+            </a>
+          </li>
+          <li>
+            <a href="/help" class="cert-sidebar-link">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <path d="M10 14V10C10 9 11 8 12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="10" cy="16" r="1" fill="currentColor"/>
+              </svg>
+              <span>Help & Support</span>
+            </a>
+          </li>
+          <li>
+            <a href="/certificate/dashboard" class="cert-sidebar-link">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+              </svg>
+              <span>My Applications / எனது விண்ணப்பங்கள்</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="cert-info-modal hidden" id="info-modal">
+  <div class="cert-info-modal__content">
+    <button type="button" class="cert-info-modal__close" data-close-info>&times;</button>
+    <div class="cert-info-modal__body" id="info-modal-body"></div>
+  </div>
+</div>
+
+<template id="info-template-documents">
+  <h3>Required Documents Checklist</h3>
+  <p class="info-lead">Keep these documents handy before starting your application.</p>
+  <ul class="info-list">
+    <li>Aadhaar card (mandatory for identity verification)</li>
+    <li>Recent passport-size photo (under 6 months)</li>
+    <li>Proof of residence (ration card / EB bill / voter ID)</li>
+    <li>Community / nativity supporting proof if applicable</li>
+    <li>Income / salary proof (PDF or JPG) for income services</li>
+    <li>Parent/guardian education proofs for First Graduate certificate</li>
+  </ul>
+  <p class="info-note">Upload clear scans under 5 MB for faster manual verification.</p>
+
+  <div class="user-documents-section" data-user-docs-section>
+    <h4>Your submitted certificates (based on your login ID)</h4>
+    <p class="info-lead small">
+      These previews are fetched from your approved certificate records stored in the system.
+    </p>
+    <div class="user-docs-status" data-user-docs-status></div>
+    <div class="user-docs-grid" data-user-docs-grid></div>
+  </div>
+</template>
+
+<template id="info-template-fees">
+  <h3>Service Fee Structure</h3>
+  <p class="info-lead">Official e-Sevai charges (inclusive of digital delivery).</p>
+  <table class="cert-fee-table">
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Portal Fee</th>
+        <th>CSC / e-Sevai Centre</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Community Certificate</td>
+        <td>₹60</td>
+        <td>₹100</td>
+      </tr>
+      <tr>
+        <td>Income Certificate</td>
+        <td>₹60</td>
+        <td>₹100</td>
+      </tr>
+      <tr>
+        <td>Nativity Certificate</td>
+        <td>₹60</td>
+        <td>₹100</td>
+      </tr>
+      <tr>
+        <td>OBC / First Graduate Certificate</td>
+        <td>₹60</td>
+        <td>₹100</td>
+      </tr>
+      <tr>
+        <td>Birth Certificate (digital issue)</td>
+        <td>₹40</td>
+        <td>₹80</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="info-note">Printed copies may attract additional centre-level charges.</p>
+</template>
+
+{% endblock %}
+

@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block title %}Apply for Birth Certificate - e-Sevai{% endblock %}
+{% block content %}
+<div class="certificate-apply-page">
+  <div class="apply-hero">
+    <h1>Apply for Birth Certificate / பிறப்புச் சான்றிதழ் விண்ணப்பம்</h1>
+    <p class="apply-subtitle">Provide newborn details. Our registrar will verify and notify you by email & OTP.</p>
+  </div>
+
+  <form class="certificate-form" id="birth-certificate-form">
+    <input type="hidden" name="login_id" id="login-id-input" />
+    <input type="hidden" name="certificate_type" value="birth" />
+
+    <div class="form-section">
+      <h2 class="section-title">1. Baby Details / குழந்தை தகவல்கள்</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="baby_name">Baby Name (optional) / குழந்தையின் பெயர் (விருப்பத்தேர்வு)</label>
+          <input type="text" id="baby_name" name="baby_name" placeholder="Enter baby name (if decided)" />
+        </div>
+        <div class="form-group">
+          <label for="gender">Gender / பாலினம் <span class="required">*</span></label>
+          <select id="gender" name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male / ஆண்</option>
+            <option value="Female">Female / பெண்</option>
+            <option value="Other">Other / பிற</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date_of_birth">Date of Birth / பிறந்த தேதி <span class="required">*</span></label>
+          <input type="date" id="date_of_birth" name="date_of_birth" required />
+        </div>
+        <div class="form-group">
+          <label for="time_of_birth">Time of Birth / பிறந்த நேரம் <span class="required">*</span></label>
+          <input type="time" id="time_of_birth" name="time_of_birth" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="birth_type">Birth Type / பிரசவ வகை <span class="required">*</span></label>
+          <select id="birth_type" name="birth_type" required>
+            <option value="">Select Type</option>
+            <option value="Normal Delivery">Normal Delivery</option>
+            <option value="Cesarean (C-Section)">Cesarean (C-Section)</option>
+            <option value="Assisted Delivery">Assisted Delivery</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="birth_order">Birth Order / Twin - Single <span class="required">*</span></label>
+          <select id="birth_order" name="birth_order" required>
+            <option value="">Select</option>
+            <option value="Single">Single</option>
+            <option value="Twin">Twin</option>
+            <option value="Triplet">Triplet</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="birth_weight">Birth Weight (kg) / பிறப்பு எடை (கிலோ) </label>
+          <input type="text" id="birth_weight" name="birth_weight" placeholder="Eg. 3.10" />
+        </div>
+        <div class="form-group">
+          <label for="hospital_name">Hospital / Facility (optional)</label>
+          <input type="text" id="hospital_name" name="hospital_name" placeholder="Name of hospital / birthing center" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="place_of_birth">Place of Birth / பிறந்த இடம் <span class="required">*</span></label>
+        <textarea id="place_of_birth" name="place_of_birth" rows="3" required placeholder="Enter exact place of birth (village / town / hospital address)"></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2 class="section-title">2. Parent Details / பெற்றோர் விவரங்கள்</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="father_name">Father's Name / தந்தையின் பெயர்</label>
+          <input type="text" id="father_name" name="father_name" placeholder="Enter father's full name" />
+        </div>
+        <div class="form-group">
+          <label for="mother_name">Mother's Name / தாயின் பெயர்</label>
+          <input type="text" id="mother_name" name="mother_name" placeholder="Enter mother's full name" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" id="submit-btn">Submit Application / விண்ணப்பத்தை சமர்ப்பிக்க</button>
+      <a href="/certificates" class="btn-secondary">Cancel / ரத்துசெய்</a>
+    </div>
+
+    <div class="submit-status hidden" id="submit-status"></div>
+  </form>
+</div>
+
+<script>
+const getStoredLoginId = () => {
+  try {
+    return sessionStorage.getItem('loginId') ||
+           localStorage.getItem('loginId') ||
+           sessionStorage.getItem('login_id') ||
+           localStorage.getItem('login_id');
+  } catch {
+    return null;
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const loginId = getStoredLoginId();
+  const loginIdInput = document.getElementById('login-id-input');
+  if (loginId && loginIdInput) {
+    loginIdInput.value = loginId.trim();
+  }
+});
+
+const birthForm = document.getElementById('birth-certificate-form');
+if (birthForm) {
+  birthForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const loginId = (getStoredLoginId() || '').trim();
+    if (!loginId) {
+      alert('Please login first to apply for certificate. / சான்றிதழுக்கு விண்ணப்பிக்க முதலில் உள்நுழையவும்.');
+      window.location.href = '/#login';
+      return;
+    }
+
+    const loginInput = document.getElementById('login-id-input');
+    if (loginInput) {
+      loginInput.value = loginId;
+    }
+
+    const submitBtn = document.getElementById('submit-btn');
+    const statusDiv = document.getElementById('submit-status');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting... / சமர்ப்பிக்கிறது...';
+    statusDiv.classList.remove('hidden', 'success', 'error');
+    statusDiv.classList.add('info');
+    statusDiv.innerHTML = '<div class="loader-spinner" style="margin:0 auto 10px;"></div><p>Submitting birth record for verification...</p>';
+
+    const formData = new FormData(birthForm);
+    formData.set('login_id', loginId);
+
+    try {
+      const response = await fetch('/api/certificate/apply/birth', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || data.message || 'Unable to submit application');
+      }
+
+      statusDiv.classList.remove('info');
+      statusDiv.classList.add('success');
+      statusDiv.innerHTML = `
+        <div class="success-icon">✓</div>
+        <h3>Birth Certificate Application Submitted!</h3>
+        <p><strong>Application ID:</strong> ${data.application_id}</p>
+        <p>Our registrar will verify the details within 2 working days. You will receive email + OTP once approved.</p>
+        <p class="redirect-note">Redirecting to dashboard...</p>
+      `;
+
+      setTimeout(() => {
+        window.location.href = '/certificate/dashboard';
+      }, 3500);
+    } catch (error) {
+      statusDiv.classList.remove('info', 'success');
+      statusDiv.classList.add('error');
+      statusDiv.innerHTML = `
+        <div class="error-icon">✗</div>
+        <h3>Submission Failed</h3>
+        <p>${error.message}</p>
+      `;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application / விண்ணப்பத்தை சமர்ப்பிக்க';
+    }
+  });
+}
+</script>
+{% endblock %}
+

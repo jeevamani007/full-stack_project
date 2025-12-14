@@ -1,0 +1,103 @@
+{% macro nav_link(label, href, slug) -%}
+  <a href="{{ href }}" class="nav-link {% if active_page == slug %}active{% endif %}">{{ label }}</a>
+{%- endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Tamil Nadu e-Sevai{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+  <style>
+    /* Critical CSS for page loader - ensure it shows immediately */
+    #page-loader {
+      position: fixed !important;
+      inset: 0 !important;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAFAFA 100%) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 99999 !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    #page-loader.hidden {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+  <script>
+    // Ensure page loader is visible immediately
+    window.pageLoadStartTime = Date.now();
+    
+    // Show loader immediately when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      const loader = document.getElementById('page-loader');
+      if (loader) {
+        loader.style.cssText = 'position: fixed !important; inset: 0 !important; background: linear-gradient(135deg, #FFFFFF 0%, #FAFAFA 100%) !important; display: flex !important; align-items: center !important; justify-content: center !important; z-index: 99999 !important; opacity: 1 !important; visibility: visible !important;';
+        loader.classList.remove('hidden');
+      }
+    });
+  </script>
+  <script defer src="{{ url_for('static', path='js/app.js') }}"></script>
+</head>
+<body data-page="{{ active_page or '' }}" data-api-base="{{ request.base_url }}">
+  <!-- Page Loader -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <div class="loader-logo-circle">
+          <span>e</span>
+        </div>
+        <h2>e-Sevai</h2>
+      </div>
+      <div class="loader-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <p class="loader-text">Loading / ஏற்றுகிறது...</p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="nav-shell" role="banner">
+      <div class="nav-brand gov-flag-pattern"><span class="brand-accent">e</span>-Sevai</div>
+      
+      <nav aria-label="Primary">
+        {{ nav_link('Home', '/', 'home') }}
+        {{ nav_link('Certificates', '/certificates', 'certificates') }}
+        {{ nav_link('Train Booking', '/train-booking', 'train-booking') }}
+        {{ nav_link('Track Ticket', '/track-ticket', 'track-ticket') }}
+        {{ nav_link('Child Donations', '/child-donations', 'child-donations') }}
+        {{ nav_link('Food Safety', '/food-safety', 'food-safety') }}
+        {{ nav_link('Library', '/books', 'books') }}
+        {{ nav_link('Help', '/help', 'help') }}
+        {{ nav_link('Issues', '/issues', 'issues') }}
+        {{ nav_link('Tutorial Video', '/video', 'video') }}
+        {{ nav_link('Profile', '/profile', 'profile') }}
+      </nav>
+      <div class="nav-actions">
+        <a href="/chatbox" class="nav-link">Chat</a>
+        <a href="/#login" class="nav-btn ghost sm">Login</a>
+        <a href="{{ signup_url }}" class="nav-btn solid sm" target="_blank" rel="noreferrer">Sign up</a>
+      </div>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <div style="max-width: 1400px; margin: 0 auto; padding: 0 2rem; box-sizing: border-box;">
+        <p>Backend served via FastAPI · <code>/static</code> assets are pure HTML/CSS/JS.</p>
+        <p>Official registration: <a href="{{ signup_url }}" target="_blank" rel="noreferrer">tnesevai.tn.gov.in</a></p>
+        <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.8;">© 2024 Tamil Nadu e-Sevai Portal. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

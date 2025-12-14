@@ -1,0 +1,323 @@
+{% extends "base.html" %}
+{% block title %}Food Safety Issues - e-Sevai{% endblock %}
+{% block content %}
+<div class="food-safety-page">
+  <!-- Hero Section -->
+  <section class="food-safety-hero">
+    <div class="food-safety-hero-content">
+      <p class="eyebrow">Report Food Safety Issues / உணவு பாதுகாப்பு பிரச்சினைகளை புகாரளிக்க</p>
+      <h1>Report Food Safety Issues</h1>
+      <p class="food-safety-subtitle">
+        Help us maintain food safety standards. Report any food safety issues, contamination, or violations you encounter.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Form Section -->
+  <div class="food-safety-container">
+    <div class="food-safety-form-wrapper">
+      <form class="food-safety-form" id="food-safety-form" enctype="multipart/form-data">
+        <!-- User Information Section -->
+        <div class="form-section">
+          <h3 class="section-title">Your Information / உங்கள் தகவல்</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="user_name">Full Name / முழு பெயர் <span class="required">*</span></label>
+              <input type="text" id="user_name" name="user_name" required placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label for="user_email">Email Address / மின்னஞ்சல் முகவரி <span class="required">*</span></label>
+              <input type="email" id="user_email" name="user_email" required placeholder="your.email@example.com" />
+              <small class="field-hint">Unique email required / தனித்துவமான மின்னஞ்சல் தேவை</small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="user_phone">Phone Number / தொலைபேசி எண்</label>
+              <input type="tel" id="user_phone" name="user_phone" placeholder="Enter your phone number" maxlength="10" />
+            </div>
+            <div class="form-group">
+              <label for="location">Location / இடம்</label>
+              <input type="text" id="location" name="location" placeholder="Enter location/address" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Issue Information Section -->
+        <div class="form-section">
+          <h3 class="section-title">Issue Details / பிரச்சினை விவரங்கள்</h3>
+          
+          <div class="form-group full-width">
+            <label for="issue_area">Issue/Problem Area Name / பிரச்சினை/பிரச்சனை பகுதி பெயர் <span class="required">*</span></label>
+            <input type="text" id="issue_area" name="issue_area" required placeholder="e.g., Restaurant name, Food stall, Market area, etc." />
+            <small class="field-hint">Specify where the issue occurred / பிரச்சினை எங்கு ஏற்பட்டது என்பதைக் குறிப்பிடவும்</small>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="issue_description">Issue Description / பிரச்சினை விளக்கம்</label>
+            <textarea id="issue_description" name="issue_description" rows="5" placeholder="Describe the food safety issue in detail..."></textarea>
+            <small class="field-hint">Provide detailed information about the issue / பிரச்சினை பற்றிய விரிவான தகவலை வழங்கவும்</small>
+          </div>
+        </div>
+
+        <!-- Image Upload Section -->
+        <div class="form-section">
+          <h3 class="section-title">Upload Proof Images / ஆதார படங்களை பதிவேற்றவும்</h3>
+          
+          <div class="image-upload-container">
+            <div class="image-upload-box" id="image-upload-box">
+              <input type="file" id="issue_images" name="issue_images" accept="image/*" multiple style="display: none;" />
+              <label for="issue_images" class="upload-label">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span class="upload-text">Click to upload images / படங்களை பதிவேற்ற கிளிக் செய்யவும்</span>
+                <span class="upload-hint">Multiple images allowed (Max 5) / பல படங்கள் அனுமதிக்கப்படுகின்றன (அதிகபட்சம் 5)</span>
+              </label>
+            </div>
+
+            <div class="image-preview-grid" id="image-preview-grid"></div>
+          </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+          <p><strong>Note:</strong> Your report will be reviewed by our team. You will receive an email confirmation and updates on the status of your complaint.</p>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submit-issue">Submit Report / புகாரை சமர்ப்பிக்க</button>
+          <button type="reset" class="btn-secondary" id="reset-form">Clear Form / படிவத்தை அழிக்க</button>
+        </div>
+
+        <div class="submit-status hidden" id="submit-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Verification Modal -->
+  <div class="thank-you-modal hidden" id="verification-modal">
+    <div class="thank-you-content">
+      <div class="thank-you-icon">✉</div>
+      <h2>Email Verification Required</h2>
+      <p class="thank-you-message">Please check your email for the verification code and enter it below.</p>
+      <div class="verification-form" style="margin-top: 1.5rem;">
+        <input type="email" id="verify-email" readonly style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid var(--border-light); border-radius: var(--radius-md);" />
+        <input type="text" id="verify-code" placeholder="Enter 6-digit verification code" maxlength="6" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid var(--border-light); border-radius: var(--radius-md); text-align: center; font-size: 1.2rem; letter-spacing: 0.2em;" />
+        <button type="button" class="btn-primary" id="verify-email-btn" style="width: 100%;">Verify Email / மின்னஞ்சலை சரிபார்க்க</button>
+        <p id="verify-status" style="margin-top: 1rem; text-align: center;"></p>
+      </div>
+      <button type="button" class="btn-secondary" id="close-verification" style="margin-top: 1rem; width: 100%;">Cancel / ரத்துசெய்</button>
+    </div>
+  </div>
+
+  <!-- Thank You Modal -->
+  <div class="thank-you-modal hidden" id="thank-you-modal">
+    <div class="thank-you-content">
+      <div class="thank-you-icon">✓</div>
+      <h2>Thank You for Your Report!</h2>
+      <p class="thank-you-message" id="thank-you-message"></p>
+      <div class="thank-you-details" id="thank-you-details"></div>
+      <button type="button" class="btn-primary" id="close-thank-you">Close / மூடு</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('food-safety-form');
+  const imageInput = document.getElementById('issue_images');
+  const imagePreviewGrid = document.getElementById('image-preview-grid');
+  const thankYouModal = document.getElementById('thank-you-modal');
+  const submitStatus = document.getElementById('submit-status');
+  const maxImages = 5;
+  let selectedImages = [];
+
+  // Image preview handling
+  imageInput.addEventListener('change', function(e) {
+    const files = Array.from(e.target.files);
+    
+    if (selectedImages.length + files.length > maxImages) {
+      alert(`Maximum ${maxImages} images allowed. Please select fewer images.`);
+      return;
+    }
+
+    files.forEach(file => {
+      if (file.type.startsWith('image/')) {
+        selectedImages.push(file);
+        displayImagePreview(file);
+      }
+    });
+
+    // Reset input to allow selecting same file again
+    imageInput.value = '';
+  });
+
+  function displayImagePreview(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const previewDiv = document.createElement('div');
+      previewDiv.className = 'image-preview-item';
+      previewDiv.innerHTML = `
+        <img src="${e.target.result}" alt="Preview" />
+        <button type="button" class="remove-image" data-filename="${file.name}">×</button>
+      `;
+      imagePreviewGrid.appendChild(previewDiv);
+
+      // Remove image handler
+      previewDiv.querySelector('.remove-image').addEventListener('click', function() {
+        selectedImages = selectedImages.filter(img => img.name !== file.name);
+        previewDiv.remove();
+      });
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Form submission
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const submitBtn = document.getElementById('submit-issue');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting... / சமர்ப்பிக்கிறது...';
+    submitStatus.classList.add('hidden');
+    submitStatus.innerHTML = '';
+
+    try {
+      const formData = new FormData(form);
+      
+      // Add all images to FormData
+      selectedImages.forEach((file, index) => {
+        formData.append('issue_images', file);
+      });
+
+      const response = await fetch('/api/food-safety/submit', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        if (data.requires_verification) {
+          // Show verification modal
+          showVerificationModal(data.user_email);
+        } else if (data.success) {
+          // Show thank you modal
+          document.getElementById('thank-you-message').textContent = 
+            `Your food safety issue report has been submitted successfully. Issue ID: ${data.issue_id}`;
+          
+          document.getElementById('thank-you-details').innerHTML = `
+            <div class="thank-you-info">
+              <p><strong>Issue ID:</strong> ${data.issue_id}</p>
+              <p><strong>Status:</strong> <span class="status-badge status-pending">Pending Review</span></p>
+              <p>You will receive an email confirmation shortly. Our team will review your report and get back to you.</p>
+            </div>
+          `;
+          
+          thankYouModal.classList.remove('hidden');
+          form.reset();
+          selectedImages = [];
+          imagePreviewGrid.innerHTML = '';
+        } else {
+          throw new Error(data.message || 'Failed to submit report');
+        }
+      } else {
+        throw new Error(data.detail || data.message || 'Failed to submit report');
+      }
+    } catch (error) {
+      submitStatus.classList.remove('hidden');
+      submitStatus.innerHTML = `<div class="error-message">Error: ${error.message}</div>`;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
+
+  // Show verification modal
+  function showVerificationModal(email) {
+    const verificationModal = document.getElementById('verification-modal');
+    document.getElementById('verify-email').value = email;
+    document.getElementById('verify-code').value = '';
+    document.getElementById('verify-status').textContent = '';
+    verificationModal.classList.remove('hidden');
+  }
+
+  // Verify email handler
+  document.getElementById('verify-email-btn').addEventListener('click', async function() {
+    const email = document.getElementById('verify-email').value;
+    const code = document.getElementById('verify-code').value;
+    const statusEl = document.getElementById('verify-status');
+    const verifyBtn = document.getElementById('verify-email-btn');
+    
+    if (!code || code.length !== 6) {
+      statusEl.textContent = 'Please enter a valid 6-digit code';
+      statusEl.style.color = 'var(--error)';
+      return;
+    }
+    
+    verifyBtn.disabled = true;
+    verifyBtn.textContent = 'Verifying...';
+    statusEl.textContent = '';
+    
+    try {
+      const formData = new FormData();
+      formData.append('user_email', email);
+      formData.append('verification_code', code);
+      
+      const response = await fetch('/api/food-safety/verify-email', {
+        method: 'POST',
+        body: formData
+      });
+      
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
+        statusEl.textContent = '✓ Email verified successfully! You can now submit your report.';
+        statusEl.style.color = 'var(--green)';
+        
+        // Close verification modal and allow form resubmission
+        setTimeout(() => {
+          document.getElementById('verification-modal').classList.add('hidden');
+          alert('Email verified! Please submit your food safety issue again.');
+        }, 2000);
+      } else {
+        statusEl.textContent = data.detail || data.message || 'Verification failed';
+        statusEl.style.color = 'var(--error)';
+      }
+    } catch (error) {
+      statusEl.textContent = 'Error: ' + error.message;
+      statusEl.style.color = 'var(--error)';
+    } finally {
+      verifyBtn.disabled = false;
+      verifyBtn.textContent = 'Verify Email / மின்னஞ்சலை சரிபார்க்க';
+    }
+  });
+
+  // Close verification modal
+  document.getElementById('close-verification').addEventListener('click', function() {
+    document.getElementById('verification-modal').classList.add('hidden');
+  });
+
+  // Close thank you modal
+  document.getElementById('close-thank-you').addEventListener('click', function() {
+    thankYouModal.classList.add('hidden');
+  });
+
+  // Reset form
+  document.getElementById('reset-form').addEventListener('click', function() {
+    selectedImages = [];
+    imagePreviewGrid.innerHTML = '';
+  });
+});
+</script>
+{% endblock %}
+

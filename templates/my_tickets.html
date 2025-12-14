@@ -1,0 +1,437 @@
+{% extends "base.html" %}
+{% block title %}My Tickets - e-Sevai{% endblock %}
+{% block content %}
+<div class="my-tickets-page">
+  <div class="page-header">
+    <h1>My Tickets / எனது டிக்கெட்டுகள்</h1>
+    <p class="page-subtitle">View and manage your train bookings</p>
+  </div>
+
+  <div id="tickets-container">
+    <div class="loading-state" id="tickets-loading">
+      <div class="loader-spinner"></div>
+      <p>Loading your tickets...</p>
+    </div>
+    <div id="tickets-list" style="display: none;">
+      <!-- Tickets will be dynamically loaded here -->
+    </div>
+  </div>
+</div>
+
+<style>
+.my-tickets-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--surface-light);
+  min-height: calc(100vh - 200px);
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(255, 153, 51, 0.1) 0%, rgba(0, 0, 128, 0.1) 100%);
+  border-radius: 16px;
+  border: 2px solid rgba(255, 153, 51, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  font-weight: 800;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.page-subtitle {
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 3rem;
+}
+
+.loader-spinner {
+  border: 4px solid #f3f4f6;
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.ticket-card {
+  background: #fff;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.ticket-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.ticket-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.ticket-status {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-confirmed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.detail-value {
+  font-size: 1.1rem;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.seat-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.seat-badge {
+  background: #3b82f6;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ticket-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+}
+
+.btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #6b7280;
+}
+
+.empty-state h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.error-state {
+  text-align: center;
+  padding: 2rem;
+  color: #dc3545;
+  background: #fee2e2;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+</style>
+
+<script>
+const getStoredLoginId = () => {
+  try {
+    return sessionStorage.getItem('loginId') ||
+           localStorage.getItem('loginId') ||
+           sessionStorage.getItem('login_id') ||
+           localStorage.getItem('login_id');
+  } catch {
+    return null;
+  }
+};
+
+let ticketsData = [];
+
+// Load tickets on page load
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadTickets();
+});
+
+async function loadTickets() {
+  const loadingEl = document.getElementById('tickets-loading');
+  const listEl = document.getElementById('tickets-list');
+  const loginId = getStoredLoginId();
+  
+  if (!loginId) {
+    loadingEl.innerHTML = `
+      <div class="error-state">
+        <h3>Please Login</h3>
+        <p>You need to login to view your tickets.</p>
+        <a href="/#login" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Login</a>
+      </div>
+    `;
+    return;
+  }
+  
+  try {
+    const response = await fetch(`/api/train-booking/my-tickets?login_id=${encodeURIComponent(loginId)}`);
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || 'Failed to load tickets');
+    }
+    
+    ticketsData = data.tickets || [];
+    loadingEl.style.display = 'none';
+    listEl.style.display = 'block';
+    
+    renderTickets(ticketsData);
+  } catch (error) {
+    loadingEl.innerHTML = `
+      <div class="error-state">
+        <h3>Error Loading Tickets</h3>
+        <p>${error.message}</p>
+      </div>
+    `;
+  }
+}
+
+function renderTickets(tickets) {
+  const listEl = document.getElementById('tickets-list');
+  
+  if (tickets.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-state">
+        <h2>No Tickets Found</h2>
+        <p>You haven't booked any train tickets yet.</p>
+        <a href="/train-booking" class="btn btn-primary" style="margin-top: 1rem; display: inline-block;">Book a Ticket</a>
+      </div>
+    `;
+    return;
+  }
+  
+  listEl.innerHTML = tickets.map(ticket => {
+    const statusClass = `status-${ticket.booking_status || 'pending'}`;
+    const statusText = (ticket.booking_status || 'pending').replace('_', ' ').toUpperCase();
+    
+    return `
+      <div class="ticket-card" data-family-id="${ticket.family_data_id}">
+        <div class="ticket-header">
+          <h2 class="ticket-title">${ticket.train_name} (${ticket.train_id})</h2>
+          <span class="ticket-status ${statusClass}">${statusText}</span>
+        </div>
+        
+        <div class="ticket-details">
+          <div class="detail-item">
+            <span class="detail-label">From</span>
+            <span class="detail-value">${ticket.place}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">To</span>
+            <span class="detail-value">${ticket.reach_name}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Travel Date</span>
+            <span class="detail-value">${ticket.travel_date}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Departure</span>
+            <span class="detail-value">${ticket.move_time}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Arrival</span>
+            <span class="detail-value">${ticket.reach_time}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Seat Class</span>
+            <span class="detail-value">${ticket.seat_class}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Total Amount</span>
+            <span class="detail-value">₹${ticket.total_amount}</span>
+          </div>
+        </div>
+        
+          ${ticket.seat_numbers && ticket.seat_numbers.length > 0 ? `
+            <div class="detail-item">
+              <span class="detail-label">Seat Numbers</span>
+              <div class="seat-numbers">
+                ${ticket.seat_numbers.map(seat => `<span class="seat-badge">${seat}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+          
+          ${ticket.refund_info ? `
+            <div class="refund-info" style="background: #f0fdf4; border: 2px solid #10b981; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+              <h4 style="color: #065f46; margin: 0 0 0.5rem 0; font-size: 1rem;">✓ Refund Processed</h4>
+              <p style="color: #047857; margin: 0.25rem 0; font-size: 0.9rem;"><strong>Refund Amount:</strong> ₹${ticket.refund_info.refund_amount}</p>
+              ${ticket.refund_info.refund_date ? `<p style="color: #047857; margin: 0.25rem 0; font-size: 0.9rem;"><strong>Refund Date:</strong> ${ticket.refund_info.refund_date}</p>` : ''}
+              <p style="color: #047857; margin: 0.25rem 0; font-size: 0.9rem;">Your refund has been processed successfully.</p>
+            </div>
+          ` : ''}
+        
+        <div class="ticket-actions">
+          ${ticket.download_available ? `
+            <button class="btn btn-primary" onclick="downloadTicket('${ticket.family_data_id}')">
+              Download Ticket
+            </button>
+          ` : ''}
+          ${ticket.cancel_available ? `
+            <button class="btn btn-danger" onclick="cancelTicket('${ticket.family_data_id}', '${ticket.train_name}')">
+              Cancel Booking
+            </button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function cancelTicket(familyDataId, trainName) {
+  if (!confirm(`Are you sure you want to cancel your booking for ${trainName}? This action cannot be undone.`)) {
+    return;
+  }
+  
+  const loginId = getStoredLoginId();
+  if (!loginId) {
+    alert('Please login first.');
+    return;
+  }
+  
+  try {
+    const response = await fetch('/api/train-booking/cancel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        family_data_id: parseInt(familyDataId),
+        login_id: loginId
+      })
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok) {
+      throw new Error(data.detail || 'Failed to cancel booking');
+    }
+    
+    alert(`Booking cancelled successfully.${data.refund_processed ? ` Refund of ₹${data.refund_amount} will be processed.` : ''}`);
+    await loadTickets(); // Reload tickets
+  } catch (error) {
+    alert(`Error cancelling booking: ${error.message}`);
+  }
+}
+
+async function downloadTicket(familyDataId) {
+  const loginId = getStoredLoginId();
+  if (!loginId) {
+    alert('Please login first.');
+    return;
+  }
+  
+  try {
+    const url = `/api/train-booking/download/${familyDataId}?login_id=${encodeURIComponent(loginId)}`;
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `ticket_${familyDataId}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch (error) {
+    alert(`Error downloading ticket: ${error.message}`);
+  }
+}
+</script>
+{% endblock %}
+

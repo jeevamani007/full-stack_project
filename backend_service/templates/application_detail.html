@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block title %}Application {{ application.id }}{% endblock %}
+
+{% block content %}
+<section class="detail-card">
+  <header>
+    <div>
+      <h2>{{ application.citizen_name }}</h2>
+      <p class="muted">User ID: {{ application.user_id }} · {{ application.email }}</p>
+    </div>
+    <span class="status-chip status-{{ application.status }}">
+      {{ application.status.replace("_", " ").title() }}
+    </span>
+  </header>
+
+  <dl class="detail-grid">
+    <div>
+      <dt>Certificate</dt>
+      <dd>{{ application.certificate_type }}</dd>
+    </div>
+    <div>
+      <dt>Created</dt>
+      <dd>{{ application.created_at.strftime("%d %b %Y %H:%M") if application.created_at else "—" }}</dd>
+    </div>
+    <div>
+      <dt>Updated</dt>
+      <dd>{{ application.updated_at.strftime("%d %b %Y %H:%M") if application.updated_at else "—" }}</dd>
+    </div>
+  </dl>
+
+  <article class="metadata">
+    <h3>Citizen Notes</h3>
+    <pre>{{ application.details.get('notes') if application.details and application.details.get('notes') else "No notes provided." }}</pre>
+  </article>
+
+  <section class="attachments">
+    <h3>Uploaded Files</h3>
+    {% if attachments %}
+      <ul>
+        {% for file in attachments %}
+          <li>
+            {{ file.filename }}
+            <a href="{{ url_for('fetch_attachment', file_id=file.id) }}" target="_blank">View</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No files uploaded.</p>
+    {% endif %}
+  </section>
+
+  <section class="actions">
+    {% if application.ready_for_download() %}
+      <a class="btn primary" href="{{ url_for('download_certificate', application_id=application.id) }}">Download Certificate</a>
+    {% else %}
+      <p class="muted">Download is enabled automatically after approval.</p>
+    {% endif %}
+    <a class="btn" href="{{ url_for('review_application', application_id=application.id) }}">Manual Review</a>
+  </section>
+</section>
+{% endblock %}
+
